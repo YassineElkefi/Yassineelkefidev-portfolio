@@ -194,6 +194,129 @@
     "form_message_placeholder": "Parlez-moi de votre projet...",
     "form_send": "Envoyer le message"
   },
+  "os": {
+    "apps": {
+      "about": "À propos",
+      "projects": "Explorateur de projets",
+      "experience": "Expérience",
+      "technology": "Technologies",
+      "terminal": "Terminal",
+      "contact": "Contact",
+      "resume": "CV",
+      "settings": "Paramètres système"
+    },
+    "welcome": {
+      "available": "Disponible pour de nouvelles opportunités",
+      "eyebrow": "YASSINE.DEV / ENVIRONNEMENT D'INGÉNIERIE",
+      "title": "Bienvenue dans mon",
+      "title_accent": "environnement d'ingénierie.",
+      "role": "Ingénieur logiciel · Développeur Full-Stack · Résolveur de problèmes",
+      "enter": "Entrer dans l'espace",
+      "explore": "Explorer le portfolio",
+      "download": "Télécharger le CV"
+    },
+    "desktop": {
+      "system": "Système",
+      "applications": "Applications",
+      "workspace": "Espace de travail",
+      "available": "Disponible",
+      "profile": "PROFIL.NODE",
+      "status": "STATUT",
+      "open_to_work": "OUVERT AUX OPPORTUNITÉS",
+      "search": "Rechercher",
+      "notifications": "Notifications",
+      "no_notifications": "Aucune nouvelle notification",
+      "open": "Ouvrir",
+      "logout": "Se déconnecter",
+      "logout_confirm": "Retourner à l'écran d'accueil"
+    },
+    "context": {
+      "open_palette": "Ouvrir la palette de commandes",
+      "open_app": "Ouvrir {{app}}"
+    },
+    "command": {
+      "palette": "Palette de commandes",
+      "search": "Rechercher des applications...",
+      "no_results": "Aucune commande correspondante",
+      "enter": "Application"
+    },
+    "about": {
+      "eyebrow": "PROFIL / À PROPOS",
+      "quote": "Je ne fais pas que coder. J'aime comprendre les systèmes qui se cachent derrière.",
+      "fullstack": "Full-Stack",
+      "web_mobile": "Web et mobile",
+      "engineering": "Ingénierie",
+      "architecture": "Architecture et API",
+      "problem_solver": "Résolution de problèmes",
+      "technical_thinking": "Esprit technique"
+    },
+    "projects": {
+      "eyebrow": "EXPLORATEUR.DE.PROJETS",
+      "heading": "Études de cas d'ingénierie",
+      "live_preview": "Aperçu en direct",
+      "screenshots": "Captures d'écran",
+      "source": "Code source",
+      "open_browser": "Ouvrir dans le navigateur",
+      "loading": "Chargement de l'aperçu",
+      "screenshot_alt": "Capture d'écran {{number}} de {{title}}"
+    },
+    "technology": {
+      "eyebrow": "TECHNOLOGIES.CORE",
+      "heading": "Écosystème technique",
+      "selected": "MODULE SÉLECTIONNÉ"
+    },
+    "experience": {
+      "eyebrow": "EXPÉRIENCE / GIT.LOG",
+      "heading": "Parcours professionnel"
+    },
+    "contact": {
+      "eyebrow": "GESTIONNAIRE.DE.CONNEXIONS",
+      "heading": "Restons en contact",
+      "status": "Statut :",
+      "waiting": "En attente de votre message",
+      "location": "Localisation",
+      "phone": "Téléphone"
+    },
+    "resume": {
+      "eyebrow": "CV.VISIONNEUSE",
+      "heading": "Curriculum vitæ",
+      "documents": "DOCUMENTS DISPONIBLES",
+      "english": "CV en anglais",
+      "french": "CV en français",
+      "role": "Ingénieur logiciel"
+    },
+    "settings": {
+      "eyebrow": "PARAMÈTRES.SYSTÈME",
+      "heading": "Préférences de l'espace",
+      "appearance": "Apparence",
+      "theme": "Thème",
+      "theme_desc": "Choisir l'apparence du bureau",
+      "dark": "Sombre",
+      "light": "Clair",
+      "font": "Police",
+      "font_desc": "Choisissez le style du texte",
+      "font_plex": "Plex",
+      "font_lora": "Lora",
+      "font_dm_sans": "DM Sans",
+      "wallpaper": "Fond d’écran",
+      "wallpaper_desc": "Choisissez une palette pour le bureau",
+      "wallpaper_aurora": "Aurore",
+      "wallpaper_ocean": "Océan",
+      "wallpaper_dusk": "Crépuscule",
+      "wallpaper_sand": "Sable",
+      "language": "Langue",
+      "language_desc": "Langue de l'interface",
+      "reduced_motion": "Mouvement réduit",
+      "reduced_motion_desc": "Réduire les animations de l'interface",
+      "animations": "Animations de l'interface",
+      "animations_desc": "Activer les animations des fenêtres et du dock",
+      "sound": "Son système",
+      "sound_desc": "Désactivé par défaut",
+      "reset": "Réinitialiser la session",
+      "reset_desc": "Afficher à nouveau le démarrage",
+      "reset_button": "Réinitialiser"
+    }
+  },
   "footer": {
     "copyright": "© 2026 Yassine ELKEFI"
   }

@@ -194,6 +194,129 @@
     "form_message_placeholder": "Tell me about your project...",
     "form_send": "Send Message"
   },
+  "os": {
+    "apps": {
+      "about": "About Me",
+      "projects": "Project Explorer",
+      "experience": "Experience",
+      "technology": "Technology Core",
+      "terminal": "Terminal",
+      "contact": "Contact",
+      "resume": "Resume / CV",
+      "settings": "System Settings"
+    },
+    "welcome": {
+      "available": "Available for opportunities",
+      "eyebrow": "YASSINE.DEV / ENGINEERING ENVIRONMENT",
+      "title": "Welcome to my",
+      "title_accent": "engineering environment.",
+      "role": "Software Engineer · Full-Stack Developer · Problem Solver",
+      "enter": "Enter Workspace",
+      "explore": "Explore Portfolio",
+      "download": "Download CV"
+    },
+    "desktop": {
+      "system": "System",
+      "applications": "Applications",
+      "workspace": "Workspace",
+      "available": "Available",
+      "profile": "PROFILE.NODE",
+      "status": "STATUS",
+      "open_to_work": "OPEN_TO_WORK",
+      "search": "Search",
+      "notifications": "Notifications",
+      "no_notifications": "No unread system notifications",
+      "open": "Open",
+      "logout": "Log out",
+      "logout_confirm": "Return to the welcome screen"
+    },
+    "context": {
+      "open_palette": "Open command palette",
+      "open_app": "Open {{app}}"
+    },
+    "command": {
+      "palette": "Command palette",
+      "search": "Search applications...",
+      "no_results": "No matching commands",
+      "enter": "Application"
+    },
+    "about": {
+      "eyebrow": "PROFILE / ABOUT",
+      "quote": "I don't just write code. I enjoy understanding the systems behind it.",
+      "fullstack": "Full-Stack",
+      "web_mobile": "Web & Mobile",
+      "engineering": "Engineering",
+      "architecture": "Architecture & APIs",
+      "problem_solver": "Problem Solver",
+      "technical_thinking": "Technical thinking"
+    },
+    "projects": {
+      "eyebrow": "PROJECT.EXPLORER",
+      "heading": "Engineering case studies",
+      "live_preview": "Live preview",
+      "screenshots": "Screenshots",
+      "source": "Source",
+      "open_browser": "Open in browser",
+      "loading": "Loading live preview",
+      "screenshot_alt": "{{title}} screenshot {{number}}"
+    },
+    "technology": {
+      "eyebrow": "TECHNOLOGY.CORE",
+      "heading": "Engineering ecosystem",
+      "selected": "SELECTED MODULE"
+    },
+    "experience": {
+      "eyebrow": "EXPERIENCE / GIT.LOG",
+      "heading": "Professional journey"
+    },
+    "contact": {
+      "eyebrow": "CONNECTION.MANAGER",
+      "heading": "Let's connect",
+      "status": "Status:",
+      "waiting": "Waiting for your message",
+      "location": "Location",
+      "phone": "Phone"
+    },
+    "resume": {
+      "eyebrow": "RESUME.VIEWER",
+      "heading": "Curriculum vitae",
+      "documents": "AVAILABLE DOCUMENTS",
+      "english": "English CV",
+      "french": "French CV",
+      "role": "Software Engineer"
+    },
+    "settings": {
+      "eyebrow": "SYSTEM.SETTINGS",
+      "heading": "Workspace preferences",
+      "appearance": "Appearance",
+      "theme": "Theme",
+      "theme_desc": "Choose desktop appearance",
+      "dark": "Dark",
+      "light": "Light",
+      "font": "Typeface",
+      "font_desc": "Choose a style for workspace text",
+      "font_plex": "Plex",
+      "font_lora": "Lora",
+      "font_dm_sans": "DM Sans",
+      "wallpaper": "Wallpaper",
+      "wallpaper_desc": "Pick a desktop color palette",
+      "wallpaper_aurora": "Aurora",
+      "wallpaper_ocean": "Ocean",
+      "wallpaper_dusk": "Dusk",
+      "wallpaper_sand": "Sand",
+      "language": "Language",
+      "language_desc": "Interface language",
+      "reduced_motion": "Reduced motion",
+      "reduced_motion_desc": "Minimize interface motion",
+      "animations": "Interface animations",
+      "animations_desc": "Enable window and dock motion",
+      "sound": "System sound",
+      "sound_desc": "Disabled by default",
+      "reset": "Reset session",
+      "reset_desc": "Show the boot sequence again",
+      "reset_button": "Reset"
+    }
+  },
   "footer": {
     "copyright": "© 2026 Yassine ELKEFI"
   }

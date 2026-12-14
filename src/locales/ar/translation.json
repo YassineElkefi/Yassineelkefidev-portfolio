@@ -194,6 +194,129 @@
     "form_message_placeholder": "أخبرني عن مشروعك...",
     "form_send": "إرسال الرسالة"
   },
+  "os": {
+    "apps": {
+      "about": "نبذة عني",
+      "projects": "مستكشف المشاريع",
+      "experience": "الخبرة",
+      "technology": "التقنيات",
+      "terminal": "الطرفية",
+      "contact": "تواصل",
+      "resume": "السيرة الذاتية",
+      "settings": "إعدادات النظام"
+    },
+    "welcome": {
+      "available": "متاح للفرص المهنية",
+      "eyebrow": "YASSINE.DEV / بيئة هندسية",
+      "title": "مرحباً بك في",
+      "title_accent": "بيئتي الهندسية.",
+      "role": "مهندس برمجيات · مطور Full-Stack · محلل مشكلات",
+      "enter": "دخول مساحة العمل",
+      "explore": "استكشف معرض الأعمال",
+      "download": "تحميل السيرة الذاتية"
+    },
+    "desktop": {
+      "system": "النظام",
+      "applications": "التطبيقات",
+      "workspace": "مساحة العمل",
+      "available": "متاح",
+      "profile": "الملف.الشخصي",
+      "status": "الحالة",
+      "open_to_work": "متاح للعمل",
+      "search": "بحث",
+      "notifications": "الإشعارات",
+      "no_notifications": "لا توجد إشعارات جديدة",
+      "open": "فتح",
+      "logout": "تسجيل الخروج",
+      "logout_confirm": "العودة إلى شاشة الترحيب"
+    },
+    "context": {
+      "open_palette": "فتح لوحة الأوامر",
+      "open_app": "فتح {{app}}"
+    },
+    "command": {
+      "palette": "لوحة الأوامر",
+      "search": "البحث عن التطبيقات...",
+      "no_results": "لا توجد أوامر مطابقة",
+      "enter": "تطبيق"
+    },
+    "about": {
+      "eyebrow": "الملف الشخصي / نبذة",
+      "quote": "لا أكتفي بكتابة الشيفرة؛ أستمتع بفهم الأنظمة الكامنة وراءها.",
+      "fullstack": "Full-Stack",
+      "web_mobile": "ويب وموبايل",
+      "engineering": "هندسة البرمجيات",
+      "architecture": "البنية وواجهات API",
+      "problem_solver": "حل المشكلات",
+      "technical_thinking": "تفكير تقني"
+    },
+    "projects": {
+      "eyebrow": "مستكشف.المشاريع",
+      "heading": "دراسات هندسية للمشاريع",
+      "live_preview": "معاينة مباشرة",
+      "screenshots": "لقطات الشاشة",
+      "source": "المصدر",
+      "open_browser": "فتح في المتصفح",
+      "loading": "جارٍ تحميل المعاينة",
+      "screenshot_alt": "لقطة {{number}} من {{title}}"
+    },
+    "technology": {
+      "eyebrow": "مركز.التقنيات",
+      "heading": "منظومة التقنيات",
+      "selected": "الوحدة المحددة"
+    },
+    "experience": {
+      "eyebrow": "الخبرة / سجل Git",
+      "heading": "المسار المهني"
+    },
+    "contact": {
+      "eyebrow": "إدارة.الاتصال",
+      "heading": "لنتواصل",
+      "status": "الحالة:",
+      "waiting": "بانتظار رسالتك",
+      "location": "الموقع",
+      "phone": "الهاتف"
+    },
+    "resume": {
+      "eyebrow": "عارض.السيرة",
+      "heading": "السيرة الذاتية",
+      "documents": "الملفات المتاحة",
+      "english": "السيرة بالإنجليزية",
+      "french": "السيرة بالفرنسية",
+      "role": "مهندس برمجيات"
+    },
+    "settings": {
+      "eyebrow": "إعدادات.النظام",
+      "heading": "تفضيلات مساحة العمل",
+      "appearance": "المظهر",
+      "theme": "المظهر",
+      "theme_desc": "اختر مظهر سطح المكتب",
+      "dark": "داكن",
+      "light": "فاتح",
+      "font": "الخط",
+      "font_desc": "اختر نمط النص في مساحة العمل",
+      "font_plex": "بليكس",
+      "font_lora": "لورا",
+      "font_dm_sans": "دي إم سانس",
+      "wallpaper": "خلفية سطح المكتب",
+      "wallpaper_desc": "اختر لوحة ألوان لسطح المكتب",
+      "wallpaper_aurora": "الشفق",
+      "wallpaper_ocean": "المحيط",
+      "wallpaper_dusk": "الغسق",
+      "wallpaper_sand": "الرمال",
+      "language": "اللغة",
+      "language_desc": "لغة الواجهة",
+      "reduced_motion": "تقليل الحركة",
+      "reduced_motion_desc": "تقليل حركة الواجهة",
+      "animations": "حركات الواجهة",
+      "animations_desc": "تفعيل حركات النوافذ وشريط التطبيقات",
+      "sound": "أصوات النظام",
+      "sound_desc": "معطلة افتراضياً",
+      "reset": "إعادة ضبط الجلسة",
+      "reset_desc": "إظهار تسلسل بدء التشغيل مجدداً",
+      "reset_button": "إعادة الضبط"
+    }
+  },
   "footer": {
     "copyright": "© 2026 ياسين الكافي"
   }
