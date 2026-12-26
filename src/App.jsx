@@ -2,7 +2,7 @@ import { useCallback, useState } from 'react'
 import { AnimatePresence } from 'framer-motion'
 import ExperienceSelector from './experiences/ExperienceSelector'
 import LegacyExperience from './experiences/LegacyExperience'
-import OSExperience from './experiences/OSExperience'
+import OSExperience from './experiences/OsExperience'
 
 const STORAGE_KEY = 'yassine-portfolio-experience'
 
