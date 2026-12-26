@@ -14,6 +14,7 @@ import {
   Search,
   Bell,
   Wifi,
+  Monitor,
 } from 'lucide-react'
 import OSWindow from './OSWindow'
 import { useWindowManager } from './WindowManager'
@@ -62,7 +63,7 @@ const appDefinitions = [
   { id: 'settings', labelKey: 'os.apps.settings', icon: Settings, color: '#929d94' },
 ]
 
-const Desktop = ({ initialApp, onLogout }) => {
+const Desktop = ({ initialApp, onLogout, onSwitchExperience }) => {
   const { t, i18n } = useTranslation()
   const [now, setNow] = useState(() => new Date())
   const [notice, setNotice] = useState('')
@@ -128,11 +129,30 @@ const Desktop = ({ initialApp, onLogout }) => {
         {systemMenuOpen && (
           <div className="system-dropdown">
             <div className="system-dropdown-title">YASSINE.DEV</div>
-            <button type="button" onClick={() => { setSystemMenuOpen(false); onLogout() }}>
+
+            <button
+              type="button"
+              onClick={() => {
+                setSystemMenuOpen(false)
+                onSwitchExperience()
+              }}
+            >
+              <Monitor size={14} />
+              <span>Switch experience</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setSystemMenuOpen(false)
+                onLogout()
+              }}
+            >
               <LogOut size={14} />
               <span>{t('os.desktop.logout')}</span>
             </button>
           </div>
+
         )}
         <div className="system-status">
           <span className="availability"><i /> {t('os.desktop.available')}</span>

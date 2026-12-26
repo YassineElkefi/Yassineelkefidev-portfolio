@@ -1,39 +1,49 @@
 import { useCallback, useState } from 'react'
 import { AnimatePresence } from 'framer-motion'
-import BootSequence from './os/BootSequence'
-import WelcomeScreen from './os/WelcomeScreen'
-import Desktop from './os/Desktop'
-import { WindowManager } from './os/WindowManager'
+import ExperienceSelector from './experiences/ExperienceSelector'
+import LegacyExperience from './experiences/LegacyExperience'
+import OSExperience from './experiences/OSExperience'
+
+const STORAGE_KEY = 'yassine-portfolio-experience'
 
 const App = () => {
-  const [stage, setStage] = useState(() =>
-    sessionStorage.getItem('yassine-os-booted') === 'true' ? 'welcome' : 'boot',
+  const [experience, setExperience] = useState(
+    () => localStorage.getItem(STORAGE_KEY) || 'selector',
   )
-  const [initialApp, setInitialApp] = useState(null)
 
-  const finishBoot = useCallback(() => {
-    sessionStorage.setItem('yassine-os-booted', 'true')
-    setStage('welcome')
+  const selectExperience = useCallback((nextExperience) => {
+    if (!['legacy', 'os'].includes(nextExperience)) return
+
+    localStorage.setItem(STORAGE_KEY, nextExperience)
+    setExperience(nextExperience)
   }, [])
 
-  const enterDesktop = useCallback((appId) => {
-    setInitialApp(appId || null)
-    setStage('desktop')
-  }, [])
-
-  const logout = useCallback(() => {
-    setInitialApp(null)
-    setStage('welcome')
+  const switchExperience = useCallback(() => {
+    localStorage.removeItem(STORAGE_KEY)
+    setExperience('selector')
   }, [])
 
   return (
     <AnimatePresence mode="wait">
-      {stage === 'boot' && <BootSequence key="boot" onComplete={finishBoot} />}
-      {stage === 'welcome' && <WelcomeScreen key="welcome" onEnter={enterDesktop} />}
-      {stage === 'desktop' && (
-        <WindowManager>
-          <Desktop key="desktop" initialApp={initialApp} onLogout={logout} />
-        </WindowManager>
+      {experience === 'selector' && (
+        <ExperienceSelector
+          key="selector"
+          onSelect={selectExperience}
+        />
+      )}
+
+      {experience === 'legacy' && (
+        <LegacyExperience
+          key="legacy"
+          onSwitchExperience={switchExperience}
+        />
+      )}
+
+      {experience === 'os' && (
+        <OSExperience
+          key="os"
+          onSwitchExperience={switchExperience}
+        />
       )}
     </AnimatePresence>
   )

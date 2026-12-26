@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next'
 import ThemeToggle from './ThemeToggle'
 import LanguageSwitcher from './LanguageSwitcher'
 
-const Navbar = () => {
+const Navbar = ({ onSwitchExperience }) => {
   const { t } = useTranslation()
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
@@ -94,6 +94,21 @@ const Navbar = () => {
 
           {/* Language switcher */}
           <LanguageSwitcher />
+
+            <button
+              type="button"
+              onClick={() => {
+                setMenuOpen(false)
+                onSwitchExperience()
+              }}
+              className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-lg border font-mono text-xs tracking-wider uppercase transition-all duration-200 hover:border-cyan-400 hover:text-cyan-400"
+              style={{
+                color: 'var(--muted)',
+                borderColor: 'var(--border)',
+              }}
+            >
+              ↗ Switch experience
+            </button>
 
           {/* Theme Toggle */}
           <ThemeToggle />
