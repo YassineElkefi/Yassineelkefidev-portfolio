@@ -1,3 +1,4 @@
+import '../styles/os.css'
 import { useCallback, useState } from 'react'
 import { AnimatePresence } from 'framer-motion'
 import BootSequence from '../os/BootSequence'

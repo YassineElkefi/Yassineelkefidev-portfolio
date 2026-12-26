@@ -1,3 +1,4 @@
+import '../styles/legacy.css'
 import Navbar from '../components/Navbar'
 import Hero from '../components/Hero'
 import About from '../components/About'
@@ -9,7 +10,7 @@ import Contact from '../components/Contact'
 
 const LegacyExperience = ({ onSwitchExperience }) => {
   return (
-    <>
+    <div className="legacy-experience">
       <Navbar onSwitchExperience={onSwitchExperience} />
       <main>
         <Hero />
@@ -20,7 +21,7 @@ const LegacyExperience = ({ onSwitchExperience }) => {
         <PersonalProjects />
         <Contact />
       </main>
-    </>
+    </div>
   )
 }
 
