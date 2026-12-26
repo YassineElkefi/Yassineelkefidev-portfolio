@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { ArrowUpRight, Heart, Mail, Sparkles, Star } from 'lucide-react'
+import { ArrowUpRight, Coffee, Mail, Sparkles, Zap } from 'lucide-react'
 import profileImage from '../../assets/about.webp'
 import { useWindowManager } from '../WindowManager'
 import { getAppDefinition } from '../appDefinitions'
@@ -43,7 +43,7 @@ const AboutApp = () => {
               <img src={profileImage} alt="Yassine Elkefi" />
             </div>
             <span className="about-sticker about-sticker--hi">{t('os.welcome.badge')}</span>
-            <span className="about-sticker about-sticker--star"><Star size={16} fill="currentColor" /></span>
+            <span className="about-sticker about-sticker--star"><Zap size={16} fill="currentColor" /></span>
             <span className="about-available"><i /> {t('os.welcome.available')}</span>
           </div>
 
@@ -83,7 +83,7 @@ const AboutApp = () => {
         </section>
 
         <div className="about-footer-note">
-          <Heart size={15} fill="currentColor" />
+          <Coffee size={15} />
           {t('os.about.footer_note')}
         </div>
       </div>

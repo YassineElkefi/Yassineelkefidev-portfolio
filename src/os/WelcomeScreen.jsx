@@ -1,7 +1,7 @@
 /* eslint-disable react/prop-types */
 import { motion } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
-import { ArrowRight, Download, FolderKanban, Sparkles, Star } from 'lucide-react'
+import { ArrowRight, Download, FolderKanban, Sparkles, Zap } from 'lucide-react'
 import profilePic from '../assets/yassineELKEFIProfile.webp'
 import resumeEn from '../assets/resumeEN.pdf'
 import AppIcon from './AppIcon'
@@ -33,7 +33,7 @@ const WelcomeScreen = ({ onEnter }) => {
           <div className="welcome-photo-frame">
             <img src={profilePic} alt="Yassine Elkefi" />
           </div>
-          <span className="welcome-sticker welcome-sticker--star"><Star size={15} fill="currentColor" /></span>
+          <span className="welcome-sticker welcome-sticker--star"><Zap size={15} fill="currentColor" /></span>
           <span className="welcome-status"><i /> {t('os.welcome.available')}</span>
         </div>
 

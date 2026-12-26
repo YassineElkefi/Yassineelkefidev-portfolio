@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
   Bell,
-  Heart,
+  ArrowUpRight,
   LogOut,
   Monitor,
   Search,
@@ -168,7 +168,7 @@ const Desktop = ({ initialApp, onLogout, onSwitchExperience }) => {
         <div className="widget-status"><i /> {t('os.desktop.open_to_work')}</div>
         <p className="widget-note">{t('os.desktop.currently')}</p>
         <button type="button" className="widget-cta" onClick={() => openById('contact')}>
-          <Heart size={15} /> {t('os.desktop.say_hi')}
+          <ArrowUpRight size={15} /> {t('os.desktop.say_hi')}
         </button>
       </aside>
 
