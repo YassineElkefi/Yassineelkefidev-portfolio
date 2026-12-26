@@ -1,67 +1,22 @@
 /* eslint-disable react/prop-types */
 import { useEffect, useRef, useState } from 'react'
-import profileImage from '../assets/yassineELKEFIProfile.webp'
-import projectPreview from '../assets/projects/project-1.webp'
+import { useTranslation } from 'react-i18next'
 import {
-  BriefcaseBusiness,
-  FolderKanban,
-  Mail,
-  Settings,
-  Terminal,
-  UserRound,
-  Cpu,
-  FileText,
-  Search,
   Bell,
-  Wifi,
+  Heart,
+  LogOut,
   Monitor,
+  Search,
+  Sparkles,
+  Wifi,
+  X,
 } from 'lucide-react'
+import AppIcon from './AppIcon'
+import profileImage from '../assets/yassineELKEFIProfile.webp'
 import OSWindow from './OSWindow'
 import { useWindowManager } from './WindowManager'
 import CommandPalette from './CommandPalette'
-import { useTranslation } from 'react-i18next'
-import { LogOut } from 'lucide-react'
-
-const AppIcon = ({ app, Icon, dock = false }) => (
-  <span
-    className={`app-icon app-icon--${app.id} ${dock ? 'is-dock-icon' : ''}`}
-    style={{ '--app-color': app.color }}
-    aria-hidden="true"
-  >
-    {app.id === 'about' ? (
-      <img src={profileImage} alt="" />
-    ) : app.id === 'projects' ? (
-      <span className="project-icon-cover">
-        <img src={projectPreview} alt="" />
-      </span>
-    ) : app.id === 'terminal' ? (
-      <>
-        <span className="terminal-icon-bar"><i /><i /><i /></span>
-        <Icon size={dock ? 20 : 26} strokeWidth={2.2} />
-      </>
-    ) : app.id === 'resume' ? (
-      <>
-        <span className="resume-icon-page">
-          <Icon size={dock ? 24 : 30} strokeWidth={1.8} />
-        </span>
-        <span className="resume-icon-badge">PDF</span>
-      </>
-    ) : (
-      <Icon size={dock ? 22 : 27} strokeWidth={1.9} />
-    )}
-  </span>
-)
-
-const appDefinitions = [
-  { id: 'about', labelKey: 'os.apps.about', icon: UserRound, color: '#a3e635' },
-  { id: 'projects', labelKey: 'os.apps.projects', icon: FolderKanban, color: '#38bdf8' },
-  { id: 'experience', labelKey: 'os.apps.experience', icon: BriefcaseBusiness, color: '#f4a261' },
-  { id: 'technology', labelKey: 'os.apps.technology', icon: Cpu, color: '#38bdf8' },
-  { id: 'terminal', labelKey: 'os.apps.terminal', icon: Terminal, color: '#a3e635' },
-  { id: 'contact', labelKey: 'os.apps.contact', icon: Mail, color: '#c4b5fd' },
-  { id: 'resume', labelKey: 'os.apps.resume', icon: FileText, color: '#fb7185' },
-  { id: 'settings', labelKey: 'os.apps.settings', icon: Settings, color: '#929d94' },
-]
+import { APP_DEFINITIONS, getAppDefinition } from './appDefinitions'
 
 const Desktop = ({ initialApp, onLogout, onSwitchExperience }) => {
   const { t, i18n } = useTranslation()
@@ -72,7 +27,7 @@ const Desktop = ({ initialApp, onLogout, onSwitchExperience }) => {
   const [systemMenuOpen, setSystemMenuOpen] = useState(false)
   const { windows, openWindow, focusWindow } = useWindowManager()
   const initialAppOpened = useRef(false)
-  const apps = appDefinitions.map((app) => ({ ...app, label: t(app.labelKey) }))
+  const apps = APP_DEFINITIONS.map((app) => ({ ...app, label: t(app.labelKey) }))
 
   useEffect(() => {
     const timer = window.setInterval(() => setNow(new Date()), 1000)
@@ -84,6 +39,7 @@ const Desktop = ({ initialApp, onLogout, onSwitchExperience }) => {
       if (event.key === 'Escape') {
         setPaletteOpen(false)
         setContextMenu(null)
+        setSystemMenuOpen(false)
       }
     }
     window.addEventListener('keydown', handleShortcut)
@@ -95,115 +51,132 @@ const Desktop = ({ initialApp, onLogout, onSwitchExperience }) => {
 
   useEffect(() => {
     if (!initialApp || initialAppOpened.current) return
-    const appDefinition = appDefinitions.find((item) => item.id === initialApp)
-    if (appDefinition) {
+    const definition = getAppDefinition(initialApp)
+    if (definition) {
       initialAppOpened.current = true
-      openWindow({ ...appDefinition, label: t(appDefinition.labelKey) })
+      openWindow({ ...definition, label: t(definition.labelKey) })
     }
   }, [initialApp, openWindow, t])
 
   const openContextMenu = (event) => {
     event.preventDefault()
-    setContextMenu({ x: Math.min(event.clientX, window.innerWidth - 190), y: Math.min(event.clientY, window.innerHeight - 170) })
+    setSystemMenuOpen(false)
+    setContextMenu({
+      x: Math.min(event.clientX, window.innerWidth - 210),
+      y: Math.min(event.clientY, window.innerHeight - 190),
+    })
   }
 
   const launchApp = (app) => {
     openWindow(app)
-    setNotice(`${app.label} window opened`)
+    setNotice(t('os.desktop.opened_notice', { app: app.label }))
+  }
+
+  const openById = (id) => {
+    const app = apps.find((item) => item.id === id)
+    if (app) launchApp(app)
   }
 
   return (
-    <main className="desktop-screen" onContextMenu={openContextMenu} onPointerDown={(event) => {
-      if (!event.target.closest('.desktop-context')) setContextMenu(null)
-    }}>
-      <div className="desktop-grid" />
+    <main
+      className="desktop-screen"
+      onContextMenu={openContextMenu}
+      onPointerDown={(event) => {
+        if (!event.target.closest('.desktop-context') && !event.target.closest('.system-dropdown')) {
+          setContextMenu(null)
+          setSystemMenuOpen(false)
+        }
+      }}
+    >
+      <div className="candy-wallpaper-decor" aria-hidden="true">
+        <i className="blob blob-1" /><i className="blob blob-2" />
+        <i className="blob blob-3" /><i className="blob blob-4" />
+        <i className="doodle doodle-1">✳</i><i className="doodle doodle-2">★</i>
+        <i className="doodle doodle-3">●</i><i className="doodle doodle-4">✦</i>
+      </div>
+      <div className="desktop-dots" aria-hidden="true" />
+
       <header className="system-bar">
-        <button className="system-brand" type="button" aria-label="YASSINE.DEV system menu" onClick={() => setSystemMenuOpen((open) => !open)}>
-          <span>Y</span> YASSINE.DEV
-        </button>
-        <nav className="system-menu" aria-label="System menu">
-          <button type="button" onClick={() => setSystemMenuOpen((open) => !open)}>{t('os.desktop.system')}</button>
-          <button type="button" onClick={() => setPaletteOpen(true)}>{t('os.desktop.applications')}</button>
-          <button type="button" onClick={() => setNotice(t('os.desktop.workspace'))}>{t('os.desktop.workspace')}</button>
-        </nav>
+        <div className="system-bar__left">
+          <button className="system-brand" type="button" aria-label="YASSINE.OS system menu" onClick={() => setSystemMenuOpen((open) => !open)}>
+            <span className="system-brand__mark">Y</span>
+            <span className="system-brand__text">YASSINE.OS</span>
+          </button>
+          <nav className="system-menu" aria-label={t('os.desktop.applications')}>
+            <button type="button" onClick={() => setSystemMenuOpen((open) => !open)}>{t('os.desktop.system')}</button>
+            <button type="button" onClick={() => setPaletteOpen(true)}>{t('os.desktop.applications')}</button>
+          </nav>
+        </div>
+
         {systemMenuOpen && (
-          <div className="system-dropdown">
-            <div className="system-dropdown-title">YASSINE.DEV</div>
-
-            <button
-              type="button"
-              onClick={() => {
-                setSystemMenuOpen(false)
-                onSwitchExperience()
-              }}
-            >
-              <Monitor size={14} />
-              <span>Switch experience</span>
+          <div className="system-dropdown" role="menu">
+            <div className="system-dropdown-title"><Sparkles size={12} /> YASSINE.OS 2.0</div>
+            <button type="button" onClick={() => { setSystemMenuOpen(false); onSwitchExperience() }}>
+              <Monitor size={16} />
+              <span>{t('os.desktop.switch_experience')}</span>
             </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                setSystemMenuOpen(false)
-                onLogout()
-              }}
-            >
-              <LogOut size={14} />
+            <button type="button" onClick={() => { setSystemMenuOpen(false); onLogout() }}>
+              <LogOut size={16} />
               <span>{t('os.desktop.logout')}</span>
             </button>
           </div>
-
         )}
+
         <div className="system-status">
           <span className="availability"><i /> {t('os.desktop.available')}</span>
-          <Wifi size={14} aria-label="Online" />
-          <button type="button" aria-label={t('os.desktop.search')} onClick={() => setPaletteOpen(true)}><Search size={15} /></button>
-          <button type="button" aria-label={t('os.desktop.notifications')} onClick={() => setNotice(t('os.desktop.no_notifications'))}><Bell size={15} /></button>
-          <time dateTime={now.toISOString()}>
-            {now.toLocaleDateString(i18n.resolvedLanguage, { weekday: 'short', month: 'short', day: 'numeric' })}
-            {' · '}
+          <Wifi size={16} aria-label="Online" />
+          <button type="button" className="system-icon-btn" aria-label={t('os.desktop.search')} onClick={() => setPaletteOpen(true)}>
+            <Search size={17} />
+          </button>
+          <button type="button" className="system-icon-btn" aria-label={t('os.desktop.notifications')} onClick={() => setNotice(t('os.desktop.no_notifications'))}>
+            <Bell size={17} />
+          </button>
+          <time className="system-clock" dateTime={now.toISOString()}>
             {now.toLocaleTimeString(i18n.resolvedLanguage, { hour: '2-digit', minute: '2-digit' })}
           </time>
         </div>
       </header>
 
       <section className="desktop-shortcuts" aria-label={t('os.desktop.applications')}>
-        {apps.map((app) => {
-          const Icon = app.icon
-          return (
-            <button
-              className="desktop-shortcut"
-              type="button"
-              key={app.id}
-              onDoubleClick={() => launchApp(app)}
-              onClick={() => launchApp(app)}
-              aria-label={`${t('os.desktop.open')} ${app.label}`}
-            >
-              <AppIcon app={app} Icon={Icon} />
-              <span>{app.label}</span>
-            </button>
-          )
-        })}
+        {apps.map((app) => (
+          <button
+            className="desktop-shortcut"
+            type="button"
+            key={app.id}
+            onClick={() => launchApp(app)}
+            aria-label={`${t('os.desktop.open')} ${app.label}`}
+          >
+            <AppIcon appId={app.id} />
+            <span>{app.label}</span>
+          </button>
+        ))}
       </section>
 
       <aside className="desktop-widget" aria-label={t('os.desktop.profile')}>
-        <div className="widget-header">
-          <span>{t('os.desktop.profile')}</span>
-          <i />
+        <div className="widget-top">
+          <span className="widget-label"><Sparkles size={12} /> {t('os.desktop.profile')}</span>
+          <span className="widget-star">★</span>
         </div>
-        <strong>Yassine Elkefi</strong>
-        <p>Software Engineer</p>
+        <div className="widget-person">
+          <span className="widget-avatar"><img src={profileImage} alt="Yassine Elkefi" /></span>
+          <div>
+            <strong>{t('os.desktop.greeting')}</strong>
+            <p>{t('os.desktop.role_short')}</p>
+          </div>
+        </div>
         <div className="widget-rule" />
-        <div className="widget-meta">
-          <span>{t('os.desktop.status')}</span>
-          <b>{t('os.desktop.open_to_work')}</b>
-        </div>
+        <div className="widget-status"><i /> {t('os.desktop.open_to_work')}</div>
+        <p className="widget-note">{t('os.desktop.currently')}</p>
+        <button type="button" className="widget-cta" onClick={() => openById('contact')}>
+          <Heart size={15} /> {t('os.desktop.say_hi')}
+        </button>
       </aside>
 
       {notice && (
         <div className="desktop-notice" role="status">
-          {notice}
-          <button type="button" onClick={() => setNotice('')} aria-label="Dismiss">×</button>
+          <Sparkles size={15} />
+          <span>{notice}</span>
+          <button type="button" onClick={() => setNotice('')} aria-label="Dismiss"><X size={15} /></button>
         </div>
       )}
 
@@ -213,10 +186,18 @@ const Desktop = ({ initialApp, onLogout, onSwitchExperience }) => {
           style={{ left: contextMenu.x, top: contextMenu.y }}
           role="menu"
         >
-          <button type="button" onClick={() => setPaletteOpen(true)}>{t('os.context.open_palette')}</button>
-          <button type="button" onClick={() => launchApp(apps[0])}>{t('os.context.open_app', { app: apps[0].label })}</button>
-          <button type="button" onClick={() => launchApp(apps[1])}>{t('os.context.open_app', { app: apps[1].label })}</button>
-          <button type="button" onClick={() => launchApp(apps[7])}>{apps[7].label}</button>
+          <button type="button" onClick={() => { setContextMenu(null); setPaletteOpen(true) }}>
+            <Search size={14} /> {t('os.context.open_palette')}
+          </button>
+          <button type="button" onClick={() => { setContextMenu(null); openById('about') }}>
+            <AppIcon appId="about" size="tiny" /> {t('os.context.open_app', { app: apps[0].label })}
+          </button>
+          <button type="button" onClick={() => { setContextMenu(null); openById('projects') }}>
+            <AppIcon appId="projects" size="tiny" /> {t('os.context.open_app', { app: apps[1].label })}
+          </button>
+          <button type="button" onClick={() => { setContextMenu(null); openById('settings') }}>
+            <AppIcon appId="settings" size="tiny" /> {apps[7].label}
+          </button>
         </div>
       )}
 
@@ -228,7 +209,6 @@ const Desktop = ({ initialApp, onLogout, onSwitchExperience }) => {
 
       <nav className="desktop-dock" aria-label="Application dock">
         {apps.slice(0, 7).map((app) => {
-          const Icon = app.icon
           const matchingWindow = windows.find((item) => item.appId === app.id)
           return (
             <button
@@ -239,16 +219,25 @@ const Desktop = ({ initialApp, onLogout, onSwitchExperience }) => {
               aria-label={`${t('os.desktop.open')} ${app.label}`}
               data-tooltip={app.label}
             >
-              <AppIcon app={app} Icon={Icon} dock />
+              <AppIcon appId={app.id} size="dock" />
             </button>
           )
         })}
         <span className="dock-divider" />
-        <button type="button" className={`dock-app ${windows.some((item) => item.appId === 'settings') ? 'is-open' : ''}`} style={{ '--app-color': apps[7].color }} onClick={() => {
-          const settingsWindow = windows.find((item) => item.appId === 'settings')
-          settingsWindow ? focusWindow(settingsWindow.id) : launchApp(apps[7])
-        }} aria-label={`${t('os.desktop.open')} ${apps[7].label}`} data-tooltip={apps[7].label}>
-          <AppIcon app={apps[7]} Icon={Settings} dock />
+        <button
+          type="button"
+          className={`dock-app ${windows.some((item) => item.appId === 'settings') ? 'is-open' : ''}`}
+          onClick={() => {
+            const settingsWindow = windows.find((item) => item.appId === 'settings')
+            settingsWindow ? focusWindow(settingsWindow.id) : launchApp(apps[7])
+          }}
+          aria-label={`${t('os.desktop.open')} ${apps[7].label}`}
+          data-tooltip={apps[7].label}
+        >
+          <AppIcon appId="settings" size="dock" />
+        </button>
+        <button type="button" className="dock-app dock-app--palette" onClick={() => setPaletteOpen(true)} aria-label={t('os.desktop.search')} data-tooltip={t('os.desktop.search')}>
+          <Search size={20} strokeWidth={2.6} />
         </button>
       </nav>
     </main>

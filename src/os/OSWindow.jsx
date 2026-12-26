@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Minus, PanelLeft, PanelRight, Square, X } from 'lucide-react'
 import { useWindowManager } from './WindowManager'
 import { AppContent } from './AppContent'
+import AppIcon from './AppIcon'
 
 const OSWindow = ({ window: desktopWindow }) => {
   const {
@@ -20,15 +21,16 @@ const OSWindow = ({ window: desktopWindow }) => {
   const [resizing, setResizing] = useState(false)
   const [exiting, setExiting] = useState(null)
   const dragStart = useRef(null)
-  const Icon = desktopWindow.Icon
 
   useEffect(() => {
-    if (minimizeTimeout.current !== null) {
-      window.clearTimeout(minimizeTimeout.current)
-      minimizeTimeout.current = null
+    if (!desktopWindow.minimized) {
+      if (minimizeTimeout.current !== null) {
+        window.clearTimeout(minimizeTimeout.current)
+        minimizeTimeout.current = null
+      }
+      setExiting(null)
     }
-    if (!desktopWindow.minimized) setExiting(null)
-  }, [desktopWindow.minimized, desktopWindow.zIndex])
+  }, [desktopWindow.minimized])
 
   useEffect(() => () => {
     if (minimizeTimeout.current !== null) {
@@ -42,7 +44,7 @@ const OSWindow = ({ window: desktopWindow }) => {
     const onMove = (event) => {
       if (dragging && dragStart.current) {
         const x = Math.max(0, Math.min(window.innerWidth - 180, event.clientX - dragStart.current.offsetX))
-        const y = Math.max(54, Math.min(window.innerHeight - 80, event.clientY - dragStart.current.offsetY))
+        const y = Math.max(64, Math.min(window.innerHeight - 80, event.clientY - dragStart.current.offsetY))
         moveWindow(desktopWindow.id, { x, y })
       }
       if (resizing && dragStart.current) {
@@ -96,7 +98,7 @@ const OSWindow = ({ window: desktopWindow }) => {
 
   const animateClose = () => {
     setExiting('closing')
-    window.setTimeout(() => closeWindow(desktopWindow.id), 180)
+    window.setTimeout(() => closeWindow(desktopWindow.id), 190)
   }
 
   const animateMinimize = () => {
@@ -104,10 +106,12 @@ const OSWindow = ({ window: desktopWindow }) => {
     minimizeTimeout.current = window.setTimeout(() => {
       minimizeTimeout.current = null
       minimizeWindow(desktopWindow.id)
-    }, 180)
+    }, 190)
   }
 
   if (desktopWindow.minimized) return null
+
+  const stopDrag = (event) => event.stopPropagation()
 
   return (
     <section
@@ -119,6 +123,7 @@ const OSWindow = ({ window: desktopWindow }) => {
         width: desktopWindow.width,
         height: desktopWindow.height,
         zIndex: desktopWindow.zIndex,
+        '--win-accent': desktopWindow.color,
       }}
       onPointerDown={() => focusWindow(desktopWindow.id)}
       onKeyDown={handleWindowKeyDown}
@@ -132,24 +137,24 @@ const OSWindow = ({ window: desktopWindow }) => {
         onDoubleClick={() => toggleMaximize(desktopWindow.id)}
       >
         <div className="window-title">
-          <Icon size={15} style={{ color: desktopWindow.color }} />
+          <AppIcon appId={desktopWindow.appId} size="tiny" />
           <span>{desktopWindow.title}</span>
         </div>
         <div className="window-controls">
-          <button type="button" title="Snap left" onPointerDown={(event) => event.stopPropagation()} onClick={() => snapWindow(desktopWindow.id, 'left')} aria-label="Snap window left">
-            <PanelLeft size={13} />
+          <button type="button" className="window-snap" title="Snap left" onPointerDown={stopDrag} onClick={() => snapWindow(desktopWindow.id, 'left')} aria-label="Snap window left">
+            <PanelLeft size={14} />
           </button>
-          <button type="button" title="Snap right" onPointerDown={(event) => event.stopPropagation()} onClick={() => snapWindow(desktopWindow.id, 'right')} aria-label="Snap window right">
-            <PanelRight size={13} />
+          <button type="button" className="window-snap" title="Snap right" onPointerDown={stopDrag} onClick={() => snapWindow(desktopWindow.id, 'right')} aria-label="Snap window right">
+            <PanelRight size={14} />
           </button>
-          <button type="button" onPointerDown={(event) => event.stopPropagation()} onClick={animateMinimize} aria-label="Minimize window">
-            <Minus size={14} />
+          <button type="button" className="window-min" onPointerDown={stopDrag} onClick={animateMinimize} aria-label="Minimize window">
+            <Minus size={15} strokeWidth={2.8} />
           </button>
-          <button type="button" onPointerDown={(event) => event.stopPropagation()} onClick={() => toggleMaximize(desktopWindow.id)} aria-label="Toggle maximize">
-            <Square size={12} />
+          <button type="button" className="window-max" onPointerDown={stopDrag} onClick={() => toggleMaximize(desktopWindow.id)} aria-label="Toggle maximize">
+            <Square size={12} strokeWidth={2.8} />
           </button>
-          <button type="button" className="window-close" onPointerDown={(event) => event.stopPropagation()} onClick={animateClose} aria-label="Close window">
-            <X size={14} />
+          <button type="button" className="window-close" onPointerDown={stopDrag} onClick={animateClose} aria-label="Close window">
+            <X size={15} strokeWidth={2.8} />
           </button>
         </div>
       </header>

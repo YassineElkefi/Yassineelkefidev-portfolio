@@ -1,3 +1,4 @@
+/* eslint-disable react/prop-types */
 import '../styles/os.css'
 import { useCallback, useState } from 'react'
 import { AnimatePresence } from 'framer-motion'
@@ -30,26 +31,28 @@ const OSExperience = ({ onSwitchExperience }) => {
   }, [])
 
   return (
-    <AnimatePresence mode="wait">
-      {stage === 'boot' && (
-        <BootSequence key="boot" onComplete={finishBoot} />
-      )}
+    <div className="os-experience">
+      <AnimatePresence mode="wait">
+        {stage === 'boot' && (
+          <BootSequence key="boot" onComplete={finishBoot} />
+        )}
 
-      {stage === 'welcome' && (
-        <WelcomeScreen key="welcome" onEnter={enterDesktop} />
-      )}
+        {stage === 'welcome' && (
+          <WelcomeScreen key="welcome" onEnter={enterDesktop} />
+        )}
 
-      {stage === 'desktop' && (
-        <WindowManager>
-          <Desktop
-            key="desktop"
-            initialApp={initialApp}
-            onLogout={logout}
-            onSwitchExperience={onSwitchExperience}
-          />
-        </WindowManager>
-      )}
-    </AnimatePresence>
+        {stage === 'desktop' && (
+          <WindowManager>
+            <Desktop
+              key="desktop"
+              initialApp={initialApp}
+              onLogout={logout}
+              onSwitchExperience={onSwitchExperience}
+            />
+          </WindowManager>
+        )}
+      </AnimatePresence>
+    </div>
   )
 }
 

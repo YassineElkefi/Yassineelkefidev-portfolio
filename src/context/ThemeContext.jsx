@@ -4,6 +4,7 @@ import { createContext, useContext, useEffect, useState } from 'react'
 const ThemeContext = createContext()
 const FONT_OPTIONS = ['plex', 'lora', 'dm-sans']
 const WALLPAPER_OPTIONS = ['aurora', 'ocean', 'dusk', 'sand']
+const OS_THEME_OPTIONS = ['day', 'night']
 
 export const ThemeProvider = ({ children }) => {
   const [theme, setTheme] = useState(() => {
@@ -16,6 +17,10 @@ export const ThemeProvider = ({ children }) => {
   const [wallpaper, setWallpaper] = useState(() => {
     const savedWallpaper = localStorage.getItem('portfolio-wallpaper')
     return WALLPAPER_OPTIONS.includes(savedWallpaper) ? savedWallpaper : 'aurora'
+  })
+  const [osTheme, setOsTheme] = useState(() => {
+    const savedOsTheme = localStorage.getItem('yassine-os-theme')
+    return OS_THEME_OPTIONS.includes(savedOsTheme) ? savedOsTheme : 'day'
   })
 
   useEffect(() => {
@@ -33,11 +38,17 @@ export const ThemeProvider = ({ children }) => {
     localStorage.setItem('portfolio-wallpaper', wallpaper)
   }, [wallpaper])
 
+  useEffect(() => {
+    document.documentElement.setAttribute('data-os-theme', osTheme)
+    localStorage.setItem('yassine-os-theme', osTheme)
+  }, [osTheme])
+
   const toggleTheme = () => setTheme(t => t === 'dark' ? 'light' : 'dark')
   const setThemeMode = (mode) => setTheme(mode === 'light' ? 'light' : 'dark')
+  const setOsThemeMode = (mode) => setOsTheme(mode === 'night' ? 'night' : 'day')
 
   return (
-    <ThemeContext.Provider value={{ theme, toggleTheme, setThemeMode, font, setFont, wallpaper, setWallpaper }}>
+    <ThemeContext.Provider value={{ theme, toggleTheme, setThemeMode, osTheme, setOsThemeMode, font, setFont, wallpaper, setWallpaper }}>
       {children}
     </ThemeContext.Provider>
   )

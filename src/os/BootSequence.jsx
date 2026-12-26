@@ -1,16 +1,11 @@
 /* eslint-disable react/prop-types */
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
-
-const steps = [
-  'Initializing engineering environment',
-  'Loading developer profile',
-  'Connecting project modules',
-  'Initializing application runtime',
-  'Loading technology ecosystem',
-]
+import { Check, Sparkles } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 
 const BootSequence = ({ onComplete }) => {
+  const { t } = useTranslation()
   const [activeStep, setActiveStep] = useState(0)
 
   useEffect(() => {
@@ -19,10 +14,10 @@ const BootSequence = ({ onComplete }) => {
       return
     }
 
-    const timers = steps.map((_, index) =>
-      window.setTimeout(() => setActiveStep(index + 1), 180 + index * 190),
+    const timers = [0, 1, 2, 3, 4].map((index) =>
+      window.setTimeout(() => setActiveStep(index + 1), 150 + index * 175),
     )
-    const finish = window.setTimeout(onComplete, 1180)
+    const finish = window.setTimeout(onComplete, 1150)
 
     return () => {
       timers.forEach(window.clearTimeout)
@@ -30,46 +25,63 @@ const BootSequence = ({ onComplete }) => {
     }
   }, [onComplete])
 
+  const steps = [1, 2, 3, 4, 5].map((index) => t(`os.boot.step_${index}`))
+
   return (
     <motion.main
       className="boot-screen"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
+      exit={{ opacity: 0, scale: 1.03 }}
       role="status"
-      aria-label="Starting YASSINE.DEV"
+      aria-label="Starting YASSINE.OS"
     >
-      <div className="boot-grid" />
+      <div className="candy-wallpaper-decor" aria-hidden="true">
+        <i className="blob blob-1" /><i className="blob blob-2" />
+        <i className="blob blob-3" /><i className="doodle doodle-1">✳</i>
+        <i className="doodle doodle-2">★</i>
+      </div>
+
       <section className="boot-panel">
         <div className="boot-brand">
-          <span className="boot-mark">Y</span>
+          <motion.span
+            className="boot-mark"
+            animate={{ rotate: [0, -7, 7, 0], scale: [1, 1.08, 1] }}
+            transition={{ duration: 1.1, repeat: Infinity, repeatDelay: 0.5 }}
+          >
+            Y
+          </motion.span>
           <div>
-            <strong>YASSINE.DEV</strong>
-            <small>BIOS v1.0.0</small>
+            <strong>{t('os.boot.title')}</strong>
+            <small>{t('os.boot.subtitle')}</small>
           </div>
+          <Sparkles className="boot-sparkle" size={20} />
         </div>
 
         <div className="boot-output" aria-live="polite">
           {steps.map((step, index) => (
-            <div className="boot-line" key={step}>
-              <span className={index < activeStep ? 'boot-ok' : 'boot-pending'}>
-                {index < activeStep ? '[ OK ]' : '[ -- ]'}
+            <div className={`boot-line ${index < activeStep ? 'is-done' : ''}`} key={step}>
+              <span className="boot-bullet">
+                {index < activeStep ? <Check size={12} strokeWidth={3} /> : <i />}
               </span>
               <span>{step}</span>
             </div>
           ))}
-          {activeStep >= steps.length && <div className="boot-ready">SYSTEM READY.</div>}
         </div>
 
         <div className="boot-progress" aria-hidden="true">
           <motion.div
             animate={{ width: `${Math.min((activeStep / steps.length) * 100, 100)}%` }}
-            transition={{ duration: 0.18 }}
+            transition={{ duration: 0.2, ease: 'easeOut' }}
           />
         </div>
 
+        {activeStep >= steps.length && (
+          <div className="boot-ready">{t('os.boot.ready')}</div>
+        )}
+
         <button className="boot-skip" type="button" onClick={onComplete}>
-          Skip boot
+          {t('os.boot.skip')}
         </button>
       </section>
     </motion.main>

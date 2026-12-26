@@ -1,19 +1,11 @@
 /* eslint-disable react/prop-types */
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Search } from 'lucide-react'
+import { Search, Sparkles } from 'lucide-react'
 import { useWindowManager } from './WindowManager'
 import { useTranslation } from 'react-i18next'
+import AppIcon from './AppIcon'
 
-const paletteApps = [
-  { id: 'about', color: '#a3e635' },
-  { id: 'projects', color: '#38bdf8' },
-  { id: 'experience', color: '#f4a261' },
-  { id: 'technology', color: '#38bdf8' },
-  { id: 'terminal', color: '#a3e635' },
-  { id: 'contact', color: '#c4b5fd' },
-  { id: 'resume', color: '#f4f7f4' },
-  { id: 'settings', color: '#929d94' },
-]
+const paletteApps = ['about', 'projects', 'experience', 'technology', 'terminal', 'contact', 'resume', 'settings']
 
 const CommandPalette = ({ open, onClose, appRegistry }) => {
   const { t } = useTranslation()
@@ -25,7 +17,7 @@ const CommandPalette = ({ open, onClose, appRegistry }) => {
   const items = useMemo(() => {
     const normalized = query.trim().toLowerCase()
     return paletteApps
-      .map((item) => ({ ...item, label: t(`os.apps.${item.id}`), type: t('os.command.enter') }))
+      .map((id) => ({ id, label: t(`os.apps.${id}`), type: t('os.command.enter') }))
       .filter((item) => !normalized || item.label.toLowerCase().includes(normalized) || item.id.includes(normalized))
   }, [query, t])
 
@@ -70,7 +62,7 @@ const CommandPalette = ({ open, onClose, appRegistry }) => {
         onPointerDown={(event) => event.stopPropagation()}
       >
         <div className="command-search">
-          <Search size={16} />
+          <span className="command-search__icon"><Search size={19} strokeWidth={2.6} /></span>
           <input
             ref={inputRef}
             value={query}
@@ -92,12 +84,18 @@ const CommandPalette = ({ open, onClose, appRegistry }) => {
               onPointerEnter={() => setSelected(index)}
               onClick={() => choose(item)}
             >
-              <span className="command-icon" style={{ '--command-color': item.color }}>{item.label.slice(0, 1)}</span>
+              <AppIcon appId={item.id} size="tiny" />
               <div><b>{item.label}</b><small>{item.type}</small></div>
               <kbd>↵</kbd>
             </button>
           ))}
-          {items.length === 0 && <div className="command-empty">{t('os.command.no_results')}</div>}
+          {items.length === 0 && (
+            <div className="command-empty"><Sparkles size={16} /> {t('os.command.no_results')}</div>
+          )}
+        </div>
+        <div className="command-footer">
+          <span><kbd>↑</kbd> <kbd>↓</kbd> {t('os.command.navigate')}</span>
+          <span><kbd>↵</kbd> {t('os.command.open')}</span>
         </div>
       </section>
     </div>
