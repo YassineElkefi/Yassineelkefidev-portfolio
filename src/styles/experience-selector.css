@@ -228,7 +228,7 @@
   border-radius: 19px;
   background: var(--selector-card);
   color: var(--selector-text);
-  text-align: left;
+  text-align: start;
   cursor: pointer;
   transition: border-color .3s, box-shadow .3s, background .3s;
 }

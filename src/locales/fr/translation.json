@@ -423,5 +423,57 @@
   },
   "footer": {
     "copyright": "© 2026 Yassine ELKEFI"
+  },
+  "selector": {
+    "header_label": "PORTFOLIO PERSONNEL",
+    "eyebrow": "DEUX FAÇONS D'EXPLORER",
+    "title_1": "Bien plus qu'un portfolio.",
+    "title_2": "Choisissez votre expérience.",
+    "subtitle": "La même personne. Deux façons différentes de découvrir mon travail.",
+    "experience_label": "EXPÉRIENCE / {{number}}",
+    "explore": "DÉCOUVRIR L'EXPÉRIENCE",
+    "footer_by": "CONÇU ET DÉVELOPPÉ PAR YASSINE ELKEFI",
+    "footer_rights": "© {{year}} · TOUS DROITS RÉSERVÉS",
+    "experiences": {
+      "legacy": {
+        "title": "Classique",
+        "subtitle": "Le portfolio traditionnel",
+        "description": "Une expérience claire et moderne, centrée sur mes réalisations, mes projets, mes compétences techniques et mon parcours professionnel.",
+        "features": {
+          "about": "À propos",
+          "projects": "Projets",
+          "experience": "Expérience"
+        }
+      },
+      "os": {
+        "title": "OS Interactif",
+        "subtitle": "Une expérience inspirée d'un bureau",
+        "description": "Explorez mon portfolio à travers un système d'exploitation sur mesure, avec des fenêtres interactives, des applications et un environnement de bureau.",
+        "features": {
+          "desktop": "Bureau",
+          "applications": "Applications",
+          "terminal": "Terminal"
+        }
+      }
+    },
+    "preview": {
+      "browser": {
+        "kicker": "INGÉNIEUR LOGICIEL",
+        "headline_1": "Créer des",
+        "headline_2": "expériences digitales.",
+        "cta": "Découvrir mon travail",
+        "selected_work": "PROJETS SÉLECTIONNÉS"
+      },
+      "desktop": {
+        "projects": "Projets",
+        "experience": "Expérience",
+        "about": "À propos",
+        "window_title": "Bienvenue.exe",
+        "hello": "BONJOUR, JE SUIS",
+        "name": "Yassine Elkefi",
+        "role": "Ingénieur logiciel",
+        "available": "Disponible pour de nouvelles opportunités"
+      }
+    }
   }
 }

@@ -373,9 +373,9 @@
     "skins": {
       "switch": "نمط المكتب",
       "switched": "تم تغيير النمط",
-      "candy": "Candy (الأصلي)",
+      "candy": "Candy",
       "candy_note": "مشرق ومرح",
-      "field": "Field Deck",
+      "field": "Field Deck (الأصلي)",
       "field_note": "واجهة صناعية متينة",
       "monolith": "Monolith",
       "monolith_note": "تحريري سويسري / بروتاليستي",
@@ -423,5 +423,57 @@
   },
   "footer": {
     "copyright": "© 2026 ياسين الكافي"
+  },
+  "selector": {
+    "header_label": "معرض أعمالي الشخصي",
+    "eyebrow": "طريقتان للاستكشاف",
+    "title_1": "أكثر من مجرد معرض أعمال.",
+    "title_2": "اختر تجربتك.",
+    "subtitle": "نفس الشخص. طريقتان مختلفتان لاكتشاف ما أقوم به.",
+    "experience_label": "التجربة / {{number}}",
+    "explore": "استكشف التجربة",
+    "footer_by": "صُمّم وطُوّر بواسطة ياسين الكافي",
+    "footer_rights": "© {{year}} · جميع الحقوق محفوظة",
+    "experiences": {
+      "legacy": {
+        "title": "الكلاسيكية",
+        "subtitle": "معرض الأعمال التقليدي",
+        "description": "تجربة نظيفة وعصرية تركز على أعمالي ومشاريعي ومهاراتي التقنية ومسيرتي المهنية.",
+        "features": {
+          "about": "عني",
+          "projects": "المشاريع",
+          "experience": "الخبرة"
+        }
+      },
+      "os": {
+        "title": "نظام تفاعلي",
+        "subtitle": "تجربة مستوحاة من سطح المكتب",
+        "description": "استكشف معرض أعمالي من خلال نظام تشغيل مخصص يضم نوافذ تفاعلية وتطبيقات وبيئة سطح مكتب.",
+        "features": {
+          "desktop": "سطح المكتب",
+          "applications": "التطبيقات",
+          "terminal": "الطرفية"
+        }
+      }
+    },
+    "preview": {
+      "browser": {
+        "kicker": "مهندس برمجيات",
+        "headline_1": "أبني تجارب",
+        "headline_2": "رقمية.",
+        "cta": "استكشف أعمالي",
+        "selected_work": "أعمال مختارة"
+      },
+      "desktop": {
+        "projects": "المشاريع",
+        "experience": "الخبرة",
+        "about": "عني",
+        "window_title": "مرحباً.exe",
+        "hello": "مرحباً، أنا",
+        "name": "ياسين الكافي",
+        "role": "مهندس برمجيات",
+        "available": "متاح لفرص عمل جديدة"
+      }
+    }
   }
 }

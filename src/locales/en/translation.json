@@ -423,5 +423,57 @@
   },
   "footer": {
     "copyright": "© 2026 Yassine ELKEFI"
+  },
+  "selector": {
+    "header_label": "PERSONAL PORTFOLIO",
+    "eyebrow": "TWO WAYS TO EXPLORE",
+    "title_1": "More than a portfolio.",
+    "title_2": "Choose your experience.",
+    "subtitle": "Same person. Two different ways to discover what I do.",
+    "experience_label": "EXPERIENCE / {{number}}",
+    "explore": "EXPLORE EXPERIENCE",
+    "footer_by": "DESIGNED & BUILT BY YASSINE ELKEFI",
+    "footer_rights": "© {{year}} · ALL RIGHTS RESERVED",
+    "experiences": {
+      "legacy": {
+        "title": "Classic",
+        "subtitle": "The traditional portfolio",
+        "description": "A clean, modern experience focused on my work, projects, technical skills, and professional journey.",
+        "features": {
+          "about": "About me",
+          "projects": "Projects",
+          "experience": "Experience"
+        }
+      },
+      "os": {
+        "title": "Interactive OS",
+        "subtitle": "A desktop-inspired experience",
+        "description": "Explore my portfolio through a custom operating system, featuring interactive windows, applications, and a desktop environment.",
+        "features": {
+          "desktop": "Desktop",
+          "applications": "Applications",
+          "terminal": "Terminal"
+        }
+      }
+    },
+    "preview": {
+      "browser": {
+        "kicker": "SOFTWARE ENGINEER",
+        "headline_1": "Building digital",
+        "headline_2": "experiences.",
+        "cta": "Explore my work",
+        "selected_work": "SELECTED WORK"
+      },
+      "desktop": {
+        "projects": "Projects",
+        "experience": "Experience",
+        "about": "About me",
+        "window_title": "Welcome.exe",
+        "hello": "HELLO, I'M",
+        "name": "Yassine Elkefi",
+        "role": "Software Engineer",
+        "available": "Available for opportunities"
+      }
+    }
   }
 }

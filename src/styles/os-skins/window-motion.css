@@ -131,9 +131,10 @@
   to { opacity: 1; transform: none; }
 }
 @keyframes ui-toast {
-  from { opacity: 0; transform: translateX(18px); }
+  from { opacity: 0; transform: translateX(var(--toast-from, 18px)); }
   to { opacity: 1; transform: none; }
 }
+[dir="rtl"] .os-experience { --toast-from: -18px; }
 .os-experience .command-backdrop { animation: ui-fade 0.2s ease backwards; }
 @keyframes ui-fade { from { opacity: 0; } to { opacity: 1; } }
 

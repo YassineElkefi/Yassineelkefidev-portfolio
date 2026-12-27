@@ -68,7 +68,7 @@
 .skin-switcher__menu {
   position: absolute;
   top: calc(100% + 10px);
-  right: 0;
+  inset-inline-end: 0;
   z-index: 1100;
   width: 246px;
   padding: 8px;
@@ -180,7 +180,7 @@
 @media (max-width: 700px) {
   .skin-switcher__trigger span { display: none; }
   .skin-switcher__trigger { padding: 0 9px; }
-  .skin-switcher__menu { right: -40px; width: 224px; }
+  .skin-switcher__menu { inset-inline-end: -40px; width: 224px; }
 
   /* Keep pro shortcut tiles fluid instead of overflowing narrow screens */
   [data-os-skin]:not([data-os-skin="candy"]) .os-experience .desktop-shortcuts {
