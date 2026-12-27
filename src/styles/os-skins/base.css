@@ -1,0 +1,206 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   YASSINE.OS — ALTERNATE SKINS / SHARED BASE
+   Shell-only rules here; app theming lives in app-tokens.css + apps.css.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+/* Strip cute stickers / sparkles / shine on the pro skins */
+[data-os-skin]:not([data-os-skin="candy"]) .os-experience .boot-sparkle,
+[data-os-skin]:not([data-os-skin="candy"]) .os-experience .welcome-sticker--star,
+[data-os-skin]:not([data-os-skin="candy"]) .os-experience .welcome-wave,
+[data-os-skin]:not([data-os-skin="candy"]) .os-experience .candy-icon__shine,
+[data-os-skin]:not([data-os-skin="candy"]) .os-experience .candy-icon__mini-badge,
+[data-os-skin]:not([data-os-skin="candy"]) .os-experience .candy-icon__doc-fold,
+[data-os-skin]:not([data-os-skin="candy"]) .os-experience .desktop-notice > svg,
+[data-os-skin]:not([data-os-skin="candy"]) .os-experience .command-empty > svg,
+[data-os-skin]:not([data-os-skin="candy"]) .os-experience .welcome-eyebrow > svg,
+[data-os-skin]:not([data-os-skin="candy"]) .os-experience .widget-label > svg,
+[data-os-skin]:not([data-os-skin="candy"]) .os-experience .system-dropdown-title > svg,
+[data-os-skin]:not([data-os-skin="candy"]) .os-experience .exp-banner__stamp {
+  display: none;
+}
+
+[data-os-skin]:not([data-os-skin="candy"]) .os-experience .doodle {
+  color: transparent;
+  opacity: 0.5;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 18px;
+  animation: none;
+}
+
+/* ── Shared alignment fixes for the system clock and widget badge ─────── */
+[data-os-skin]:not([data-os-skin="candy"]) .os-experience .system-clock {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+[data-os-skin]:not([data-os-skin="candy"]) .os-experience .widget-star { position: relative; }
+[data-os-skin]:not([data-os-skin="candy"]) .os-experience .widget-star::after {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  line-height: 1;
+}
+
+/* ── Quick skin switcher in the system bar ────────────────────────────── */
+.skin-switcher { position: relative; }
+
+.skin-switcher__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 11px;
+  border: 2px solid var(--candy-border);
+  border-radius: 11px;
+  background: var(--candy-paper);
+  color: var(--candy-ink);
+  box-shadow: 2px 2px 0 var(--candy-shadow);
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  transition: transform 0.15s ease;
+}
+.skin-switcher__trigger:hover { transform: translateY(-2px); }
+
+.skin-switcher__menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 1100;
+  width: 246px;
+  padding: 8px;
+  background: var(--candy-paper);
+  border: 2.5px solid var(--candy-border);
+  border-radius: 16px;
+  box-shadow: 5px 5px 0 var(--candy-shadow);
+  animation: candy-pop 0.16s ease;
+}
+.skin-switcher__title {
+  padding: 4px 9px 9px;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--candy-ink-soft);
+}
+.skin-switcher__item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 9px;
+  border: 1.5px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--candy-ink);
+  text-align: start;
+}
+.skin-switcher__item:hover { background: color-mix(in srgb, var(--candy-sun) 30%, var(--candy-paper)); }
+.skin-switcher__item.is-active {
+  border-color: var(--candy-border);
+  background: color-mix(in srgb, var(--candy-sun) 45%, var(--candy-paper));
+}
+.skin-switcher__copy { flex: 1; min-width: 0; }
+.skin-switcher__copy strong { display: block; font-family: var(--font-display); font-size: 12px; }
+.skin-switcher__copy small { display: block; font-size: 10px; color: var(--candy-ink-soft); font-weight: 700; }
+
+/* Shared miniature swatches (system bar menu + Settings app) */
+.skin-swatch {
+  width: 26px; height: 26px; flex: none;
+  border-radius: 5px;
+  border: 1.5px solid rgba(0, 0, 0, 0.35);
+  box-shadow: inset 0 7px 0 rgba(0, 0, 0, 0.25), inset 0 -5px 0 rgba(0, 0, 0, 0.18);
+}
+.skin-swatch--candy { background: #F7F6F0; border-color: #1E2235; box-shadow: inset 0 7px 0 #FFBF2F, inset 0 -5px 0 #FF6A3D; }
+.skin-swatch--field { background: #171A1D; border-color: #394047; box-shadow: inset 0 7px 0 #252A2F, inset 0 -5px 0 #F2A01E; }
+.skin-swatch--monolith { background: #F3F1EA; border-color: #121212; box-shadow: inset 0 7px 0 #121212, inset 0 -5px 0 #E63B24; }
+.skin-swatch--cockpit { background: #070D14; border-color: #57D8F5; box-shadow: inset 0 7px 0 #142736, inset 0 -5px 0 #57D8F5; }
+.skin-swatch--phosphor { background: #050805; border-color: #2B5A2C; box-shadow: inset 0 7px 0 #0D1A0E, inset 0 -5px 0 #7CFF6B; }
+
+/* ── Settings app: desktop skin picker ────────────────────────────────── */
+.settings-skins { display: flex; flex-wrap: wrap; gap: 8px; }
+.settings-skin {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 84px;
+  padding: 7px 6px;
+  border: 2.5px solid var(--candy-border);
+  border-radius: 14px;
+  background: var(--candy-surface);
+  color: var(--candy-ink);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.settings-skin:hover { transform: translateY(-2px); }
+.settings-skin.is-active {
+  background: #FFE7A8;
+  box-shadow: 3px 3px 0 var(--candy-shadow);
+  transform: translate(-1px, -2px);
+}
+.settings-skin strong { font-family: var(--font-display); font-size: 10px; line-height: 1.15; text-align: center; }
+.settings-skin__art {
+  position: relative;
+  display: block;
+  width: 58px; height: 42px;
+  border: 1.5px solid var(--sw-line, #1E2235);
+  border-radius: var(--sw-radius, 4px);
+  background: var(--sw-bg, #F7F6F0);
+  overflow: hidden;
+}
+.settings-skin__bar { position: absolute; top: 0; left: 0; right: 0; height: 8px; background: var(--sw-bar, #FFBF2F); }
+.settings-skin__tile {
+  position: absolute;
+  top: 13px;
+  width: 13px; height: 13px;
+  border: 1px solid var(--sw-tile-line, rgba(0,0,0,.3));
+  border-radius: var(--sw-radius, 3px);
+  background: var(--sw-tile, #FF7A59);
+}
+.settings-skin__tile:nth-of-type(2) { left: 30px; background: var(--sw-tile-2, #4F7CFF); }
+.settings-skin__tile:nth-of-type(3) { left: 6px; }
+.settings-skin__dock {
+  position: absolute;
+  bottom: 3px; left: 7px; right: 7px; height: 6px;
+  border: 1px solid var(--sw-tile-line, rgba(0,0,0,.3));
+  border-radius: var(--sw-radius, 3px);
+  background: var(--sw-dock, #F4F2EB);
+}
+
+.settings-skin--candy { --sw-bg: #F7F6F0; --sw-line: #1E2235; --sw-bar: #FFBF2F; --sw-tile: #FF7A59; --sw-tile-2: #4F7CFF; --sw-dock: #F4F2EB; --sw-radius: 4px; }
+.settings-skin--field { --sw-bg: #171A1D; --sw-line: #394047; --sw-bar: #F2A01E; --sw-tile: #C8794B; --sw-tile-2: #4B78B8; --sw-dock: #252A2F; --sw-radius: 2px; }
+.settings-skin--monolith { --sw-bg: #F3F1EA; --sw-line: #121212; --sw-bar: #121212; --sw-tile: #E63B24; --sw-tile-2: #121212; --sw-dock: #F3F1EA; --sw-radius: 0px; }
+.settings-skin--cockpit { --sw-bg: #070D14; --sw-line: #57D8F5; --sw-bar: #142736; --sw-tile: #57D8F5; --sw-tile-2: #F5A524; --sw-dock: #0F2230; --sw-radius: 7px; }
+.settings-skin--phosphor { --sw-bg: #050805; --sw-line: #2B5A2C; --sw-bar: #0D1A0E; --sw-tile: #7CFF6B; --sw-tile-2: #4FA84B; --sw-dock: #091109; --sw-radius: 1px; }
+
+@media (max-width: 700px) {
+  .skin-switcher__trigger span { display: none; }
+  .skin-switcher__trigger { padding: 0 9px; }
+  .skin-switcher__menu { right: -40px; width: 224px; }
+
+  /* Keep pro shortcut tiles fluid instead of overflowing narrow screens */
+  [data-os-skin]:not([data-os-skin="candy"]) .os-experience .desktop-shortcuts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px 7px;
+    padding: 74px 10px 16px;
+  }
+  [data-os-skin]:not([data-os-skin="candy"]) .os-experience .desktop-shortcut {
+    width: 100%;
+    padding: 18px 4px 8px;
+  }
+  [data-os-skin]:not([data-os-skin="candy"]) .os-experience .desktop-shortcut .candy-icon {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+  }
+  [data-os-skin]:not([data-os-skin="candy"]) .os-experience .desktop-shortcut span:not(.candy-icon) {
+    padding: 2px 0;
+    font-size: 9px;
+  }
+  [data-os-skin]:not([data-os-skin="candy"]) .os-experience .system-bar { padding: 0 12px; height: 52px; }
+  [data-os-skin]:not([data-os-skin="candy"]) .os-experience .dock-app[data-tooltip]::before { display: none; }
+}

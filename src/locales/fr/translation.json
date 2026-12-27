@@ -370,11 +370,27 @@
       "stamp": "VÉRIFIÉ",
       "id_footer": "Web · Mobile · Bonne UX"
     },
+    "skins": {
+      "switch": "Style du bureau",
+      "switched": "Style changé",
+      "candy": "Candy",
+      "candy_note": "Clair et ludique",
+      "field": "Field Deck (original)",
+      "field_note": "Console industrielle",
+      "monolith": "Monolith",
+      "monolith_note": "Éditorial suisse / brutaliste",
+      "cockpit": "Night Cockpit",
+      "cockpit_note": "HUD aéronautique",
+      "phosphor": "Phosphor 84",
+      "phosphor_note": "Terminal CRT rétro"
+    },
     "settings": {
       "eyebrow": "PERSONNALISER",
       "heading": "À ton image",
       "subtitle": "Ajuste le bureau jusqu'à ce qu'il te ressemble.",
       "appearance": "Apparence",
+      "skin": "Style du bureau",
+      "skin_desc": "Interface et apps se transforment ensemble — comparaison en direct",
       "theme": "Ambiance du bureau",
       "theme_desc": "Mode jour ou mode nocturne",
       "day": "Lumière du jour",

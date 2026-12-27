@@ -370,11 +370,27 @@
       "stamp": "موثّق",
       "id_footer": "ويب · موبايل · تجربة مستخدم جميلة"
     },
+    "skins": {
+      "switch": "نمط المكتب",
+      "switched": "تم تغيير النمط",
+      "candy": "Candy (الأصلي)",
+      "candy_note": "مشرق ومرح",
+      "field": "Field Deck",
+      "field_note": "واجهة صناعية متينة",
+      "monolith": "Monolith",
+      "monolith_note": "تحريري سويسري / بروتاليستي",
+      "cockpit": "Night Cockpit",
+      "cockpit_note": "شاشة قيادة جوية",
+      "phosphor": "Phosphor 84",
+      "phosphor_note": "طرفية CRT كلاسيكية"
+    },
     "settings": {
       "eyebrow": "التخصيص",
       "heading": "اجعله على مزاجك",
       "subtitle": "اضبط المكتب حتى يشبهك.",
       "appearance": "المظهر",
+      "skin": "نمط المكتب",
+      "skin_desc": "الواجهة والتطبيقات تتغير معاً — قارن مباشرة",
       "theme": "أجواء المكتب",
       "theme_desc": "وضع النهار أو وضع المساء",
       "day": "ضوء النهار",

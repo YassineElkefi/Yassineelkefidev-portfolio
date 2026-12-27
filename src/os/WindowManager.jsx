@@ -18,7 +18,9 @@ export const WindowManager = ({ children }) => {
     setHighestZ((z) => {
       const nextZ = z + 1
       setWindows((items) => items.map((item) =>
-        item.id === windowId ? { ...item, zIndex: nextZ, minimized: false } : item,
+        item.id === windowId
+          ? { ...item, zIndex: nextZ, minimized: false, justRestored: item.minimized ? true : item.justRestored }
+          : item,
       ))
       return nextZ
     })
@@ -32,7 +34,7 @@ export const WindowManager = ({ children }) => {
         setHighestZ(nextZ)
         playSystemSound(localStorage.getItem('yassine-sound') === 'true', 'open')
         return items.map((item) => item.id === existing.id
-          ? { ...item, minimized: false, zIndex: nextZ }
+          ? { ...item, minimized: false, zIndex: nextZ, justRestored: item.minimized ? true : item.justRestored }
           : item)
       }
 
@@ -127,6 +129,12 @@ export const WindowManager = ({ children }) => {
     ))
   }, [])
 
+  const clearRestored = useCallback((windowId) => {
+    setWindows((items) => items.map((item) =>
+      item.id === windowId && item.justRestored ? { ...item, justRestored: false } : item,
+    ))
+  }, [])
+
   const snapWindow = useCallback((windowId, position) => {
     playSystemSound(localStorage.getItem('yassine-sound') === 'true', 'snap')
     setWindows((items) => items.map((item) => {
@@ -154,7 +162,8 @@ export const WindowManager = ({ children }) => {
     moveWindow,
     resizeWindow,
     snapWindow,
-  }), [windows, openWindow, closeWindow, minimizeWindow, toggleMaximize, focusWindow, moveWindow, resizeWindow, snapWindow])
+    clearRestored,
+  }), [windows, openWindow, closeWindow, minimizeWindow, toggleMaximize, focusWindow, moveWindow, resizeWindow, snapWindow, clearRestored])
 
   return (
     <WindowContext.Provider value={value}>

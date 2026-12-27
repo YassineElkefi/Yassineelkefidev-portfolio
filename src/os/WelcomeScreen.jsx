@@ -1,13 +1,13 @@
 /* eslint-disable react/prop-types */
 import { motion } from 'framer-motion'
-import { useTranslation } from 'react-i18next'
 import { ArrowRight, Download, FolderKanban, Sparkles, Zap } from 'lucide-react'
 import profilePic from '../assets/yassineELKEFIProfile.webp'
 import resumeEn from '../assets/resumeEN.pdf'
 import AppIcon from './AppIcon'
+import { useShellCopy } from './shellCopy'
 
 const WelcomeScreen = ({ onEnter }) => {
-  const { t } = useTranslation()
+  const copy = useShellCopy()
 
   return (
     <motion.main
@@ -29,37 +29,37 @@ const WelcomeScreen = ({ onEnter }) => {
         transition={{ delay: 0.08, duration: 0.55, ease: [0.34, 1.4, 0.64, 1] }}
       >
         <div className="welcome-portrait">
-          <span className="welcome-sticker welcome-sticker--hi">{t('os.welcome.badge')}</span>
+          <span className="welcome-sticker welcome-sticker--hi">{copy.welcome.badge}</span>
           <div className="welcome-photo-frame">
             <img src={profilePic} alt="Yassine Elkefi" />
           </div>
           <span className="welcome-sticker welcome-sticker--star"><Zap size={15} fill="currentColor" /></span>
-          <span className="welcome-status"><i /> {t('os.welcome.available')}</span>
+          <span className="welcome-status"><i /> {copy.welcome.available}</span>
         </div>
 
         <div className="welcome-copy">
-          <div className="welcome-eyebrow"><Sparkles size={13} /> {t('os.welcome.eyebrow')}</div>
-          <h1>{t('os.welcome.title')}<br /><span>{t('os.welcome.title_accent')}</span></h1>
-          <p className="welcome-name"><strong>Yassine Elkefi</strong> <span>👋</span></p>
-          <p className="welcome-role">{t('os.welcome.role')}</p>
-          <p className="welcome-subtitle">{t('os.welcome.subtitle')}</p>
+          <div className="welcome-eyebrow"><Sparkles size={13} /> {copy.welcome.eyebrow}</div>
+          <h1>{copy.welcome.title}<br /><span>{copy.welcome.titleAccent}</span></h1>
+          <p className="welcome-name"><strong>Yassine Elkefi</strong> <span className="welcome-wave">👋</span></p>
+          <p className="welcome-role">{copy.welcome.role}</p>
+          <p className="welcome-subtitle">{copy.welcome.subtitle}</p>
 
           <div className="welcome-actions">
             <button className="welcome-primary" type="button" onClick={() => onEnter()}>
-              {t('os.welcome.enter')} <ArrowRight size={17} strokeWidth={2.6} />
+              {copy.welcome.enter} <ArrowRight size={17} strokeWidth={2.6} />
             </button>
             <button className="welcome-secondary" type="button" onClick={() => onEnter('projects')}>
-              <FolderKanban size={16} /> {t('os.welcome.explore')}
+              <FolderKanban size={16} /> {copy.welcome.explore}
             </button>
             <a className="welcome-link" href={resumeEn} target="_blank" rel="noreferrer">
-              <Download size={15} /> {t('os.welcome.download')}
+              <Download size={15} /> {copy.welcome.download}
             </a>
           </div>
 
           <div className="welcome-mini-apps">
-            <span>{t('os.welcome.quick_launch')}</span>
+            <span>{copy.welcome.quickLaunch}</span>
             {['about', 'projects', 'terminal', 'contact'].map((appId) => (
-              <button key={appId} type="button" onClick={() => onEnter(appId)} aria-label={t(`os.apps.${appId}`)}>
+              <button key={appId} type="button" onClick={() => onEnter(appId)} aria-label={copy.appLabel(appId)}>
                 <AppIcon appId={appId} size="mini" />
               </button>
             ))}

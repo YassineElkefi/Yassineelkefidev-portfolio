@@ -1,5 +1,13 @@
 /* eslint-disable react/prop-types */
 import '../styles/os.css'
+import '../styles/os-skins/base.css'
+import '../styles/os-skins/app-tokens.css'
+import '../styles/os-skins/apps.css'
+import '../styles/os-skins/field.css'
+import '../styles/os-skins/monolith.css'
+import '../styles/os-skins/cockpit.css'
+import '../styles/os-skins/phosphor.css'
+import '../styles/os-skins/window-motion.css'
 import { useCallback, useState } from 'react'
 import { AnimatePresence } from 'framer-motion'
 import BootSequence from '../os/BootSequence'

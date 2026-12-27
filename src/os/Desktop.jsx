@@ -16,10 +16,13 @@ import profileImage from '../assets/yassineELKEFIProfile.webp'
 import OSWindow from './OSWindow'
 import { useWindowManager } from './WindowManager'
 import CommandPalette from './CommandPalette'
+import SkinSwitcher from './SkinSwitcher'
 import { APP_DEFINITIONS, getAppDefinition } from './appDefinitions'
+import { useShellCopy } from './shellCopy'
 
 const Desktop = ({ initialApp, onLogout, onSwitchExperience }) => {
   const { t, i18n } = useTranslation()
+  const copy = useShellCopy()
   const [now, setNow] = useState(() => new Date())
   const [notice, setNotice] = useState('')
   const [paletteOpen, setPaletteOpen] = useState(false)
@@ -27,7 +30,7 @@ const Desktop = ({ initialApp, onLogout, onSwitchExperience }) => {
   const [systemMenuOpen, setSystemMenuOpen] = useState(false)
   const { windows, openWindow, focusWindow } = useWindowManager()
   const initialAppOpened = useRef(false)
-  const apps = APP_DEFINITIONS.map((app) => ({ ...app, label: t(app.labelKey) }))
+  const apps = APP_DEFINITIONS.map((app) => ({ ...app, label: copy.appLabel(app.id) }))
 
   useEffect(() => {
     const timer = window.setInterval(() => setNow(new Date()), 1000)
@@ -54,9 +57,9 @@ const Desktop = ({ initialApp, onLogout, onSwitchExperience }) => {
     const definition = getAppDefinition(initialApp)
     if (definition) {
       initialAppOpened.current = true
-      openWindow({ ...definition, label: t(definition.labelKey) })
+      openWindow({ ...definition, label: copy.appLabel(definition.id) })
     }
-  }, [initialApp, openWindow, t])
+  }, [initialApp, openWindow, copy])
 
   const openContextMenu = (event) => {
     event.preventDefault()
@@ -69,7 +72,7 @@ const Desktop = ({ initialApp, onLogout, onSwitchExperience }) => {
 
   const launchApp = (app) => {
     openWindow(app)
-    setNotice(t('os.desktop.opened_notice', { app: app.label }))
+    setNotice(copy.desktop.openedNotice(app.label))
   }
 
   const openById = (id) => {
@@ -125,10 +128,11 @@ const Desktop = ({ initialApp, onLogout, onSwitchExperience }) => {
         <div className="system-status">
           <span className="availability"><i /> {t('os.desktop.available')}</span>
           <Wifi size={16} aria-label="Online" />
+          <SkinSwitcher onSkinChange={(name) => setNotice(`${t('os.skins.switched')}: ${name}`)} />
           <button type="button" className="system-icon-btn" aria-label={t('os.desktop.search')} onClick={() => setPaletteOpen(true)}>
             <Search size={17} />
           </button>
-          <button type="button" className="system-icon-btn" aria-label={t('os.desktop.notifications')} onClick={() => setNotice(t('os.desktop.no_notifications'))}>
+          <button type="button" className="system-icon-btn" aria-label={t('os.desktop.notifications')} onClick={() => setNotice(copy.desktop.noNotifications)}>
             <Bell size={17} />
           </button>
           <time className="system-clock" dateTime={now.toISOString()}>
@@ -138,11 +142,13 @@ const Desktop = ({ initialApp, onLogout, onSwitchExperience }) => {
       </header>
 
       <section className="desktop-shortcuts" aria-label={t('os.desktop.applications')}>
-        {apps.map((app) => (
+        {apps.map((app, index) => (
           <button
             className="desktop-shortcut"
             type="button"
             key={app.id}
+            data-index={String(index + 1).padStart(2, '0')}
+            data-app={app.id}
             onClick={() => launchApp(app)}
             aria-label={`${t('os.desktop.open')} ${app.label}`}
           >
@@ -152,23 +158,23 @@ const Desktop = ({ initialApp, onLogout, onSwitchExperience }) => {
         ))}
       </section>
 
-      <aside className="desktop-widget" aria-label={t('os.desktop.profile')}>
+      <aside className="desktop-widget" aria-label={copy.desktop.profile}>
         <div className="widget-top">
-          <span className="widget-label"><Sparkles size={12} /> {t('os.desktop.profile')}</span>
+          <span className="widget-label"><Sparkles size={12} /> {copy.desktop.profile}</span>
           <span className="widget-star">★</span>
         </div>
         <div className="widget-person">
           <span className="widget-avatar"><img src={profileImage} alt="Yassine Elkefi" /></span>
           <div>
-            <strong>{t('os.desktop.greeting')}</strong>
+            <strong>{copy.desktop.greeting}</strong>
             <p>{t('os.desktop.role_short')}</p>
           </div>
         </div>
         <div className="widget-rule" />
         <div className="widget-status"><i /> {t('os.desktop.open_to_work')}</div>
-        <p className="widget-note">{t('os.desktop.currently')}</p>
+        <p className="widget-note">{copy.desktop.currently}</p>
         <button type="button" className="widget-cta" onClick={() => openById('contact')}>
-          <ArrowUpRight size={15} /> {t('os.desktop.say_hi')}
+          <ArrowUpRight size={15} /> {copy.desktop.sayHi}
         </button>
       </aside>
 

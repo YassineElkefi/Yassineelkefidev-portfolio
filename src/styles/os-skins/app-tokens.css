@@ -1,0 +1,136 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   YASSINE.OS — APP THEME TOKENS
+   Each skin defines one cohesive app palette + shape + type language.
+   The --candy-* aliases below feed the existing app styles in os.css so
+   every app inherits the active shell's material instead of staying pastel.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* ── FIELD DECK: gunmetal instruments + signal amber ─────────────────── */
+[data-os-skin="field"] .os-experience {
+  --a-bg: #1D2125;
+  --a-bg-2: #252A2F;
+  --a-bg-3: #171A1D;
+  --a-ink: #E9EDF0;
+  --a-ink-soft: #98A3AC;
+  --a-border: #394047;
+  --a-border-w: 1px;
+  --a-shadow: none;
+  --a-accent: #F2A01E;
+  --a-accent-2: #4B78B8;
+  --a-accent-3: #6BE0A0;
+  --a-accent-soft: #38301F;
+  --a-accent-ink: #16181A;
+  --a-banner: #2B271D;
+  --a-term-bg: #121619;
+  --a-term-bar: #202529;
+  --a-term-ink: #F2A01E;
+  --a-radius: 5px;
+  --a-radius-sm: 3px;
+  --a-font-display: 'Barlow Condensed', sans-serif;
+  --a-font-ui: 'DM Sans', sans-serif;
+  --a-font-mono: 'JetBrains Mono', monospace;
+}
+
+/* ── MONOLITH: Swiss print · bone + jet + vermilion ──────────────────── */
+[data-os-skin="monolith"] .os-experience {
+  --a-bg: #F6F4EE;
+  --a-bg-2: #EAE7DD;
+  --a-bg-3: #E2DFD4;
+  --a-ink: #121212;
+  --a-ink-soft: #5B5A55;
+  --a-border: #121212;
+  --a-border-w: 2px;
+  --a-shadow: 4px 4px 0 #121212;
+  --a-accent: #E63B24;
+  --a-accent-2: #1B4FD8;
+  --a-accent-3: #1E7A5C;
+  --a-accent-soft: #F2D9D3;
+  --a-accent-ink: #FFFFFF;
+  --a-banner: #EFE4DF;
+  --a-term-bg: #121212;
+  --a-term-bar: #E63B24;
+  --a-term-ink: #F6F4EE;
+  --a-radius: 0px;
+  --a-radius-sm: 0px;
+  --a-font-display: 'Space Grotesk', sans-serif;
+  --a-font-ui: 'Space Grotesk', sans-serif;
+  --a-font-mono: 'JetBrains Mono', monospace;
+}
+
+/* ── NIGHT COCKPIT: obsidian glass + electric cyan ───────────────────── */
+[data-os-skin="cockpit"] .os-experience {
+  --a-bg: rgba(10, 21, 31, 0.94);
+  --a-bg-2: rgba(18, 34, 47, 0.94);
+  --a-bg-3: rgba(6, 16, 24, 0.96);
+  --a-ink: #DCEEF6;
+  --a-ink-soft: #7FA6BA;
+  --a-border: rgba(87, 216, 245, 0.28);
+  --a-border-w: 1px;
+  --a-shadow: 0 12px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(87, 216, 245, 0.08);
+  --a-accent: #57D8F5;
+  --a-accent-2: #F5A524;
+  --a-accent-3: #6BE0A0;
+  --a-accent-soft: rgba(87, 216, 245, 0.14);
+  --a-accent-ink: #06131C;
+  --a-banner: rgba(87, 216, 245, 0.08);
+  --a-term-bg: #06121B;
+  --a-term-bar: #0F2230;
+  --a-term-ink: #57D8F5;
+  --a-radius: 10px;
+  --a-radius-sm: 7px;
+  --a-font-display: 'Space Grotesk', sans-serif;
+  --a-font-ui: 'DM Sans', sans-serif;
+  --a-font-mono: 'JetBrains Mono', monospace;
+}
+
+/* ── PHOSPHOR 84: CRT monochrome green ───────────────────────────────── */
+[data-os-skin="phosphor"] .os-experience {
+  --a-bg: #091109;
+  --a-bg-2: #0E1C0F;
+  --a-bg-3: #050B05;
+  --a-ink: #A8FF98;
+  --a-ink-soft: #5FA55B;
+  --a-border: #2B5A2C;
+  --a-border-w: 1px;
+  --a-shadow: 0 0 14px rgba(124, 255, 107, 0.08);
+  --a-accent: #7CFF6B;
+  --a-accent-2: #4FA84B;
+  --a-accent-3: #C8FF9E;
+  --a-accent-soft: #143016;
+  --a-accent-ink: #050B05;
+  --a-banner: #0D1B0E;
+  --a-term-bg: #050B05;
+  --a-term-bar: #0E1C0F;
+  --a-term-ink: #7CFF6B;
+  --a-radius: 2px;
+  --a-radius-sm: 2px;
+  --a-font-display: 'JetBrains Mono', monospace;
+  --a-font-ui: 'JetBrains Mono', monospace;
+  --a-font-mono: 'JetBrains Mono', monospace;
+}
+
+/* ── Remap the original candy variables for every pro skin ───────────── */
+[data-os-skin]:not([data-os-skin="candy"]) .os-experience {
+  --candy-ink: var(--a-ink);
+  --candy-ink-soft: var(--a-ink-soft);
+  --candy-paper: var(--a-bg);
+  --candy-surface: var(--a-bg-2);
+  --candy-bar: var(--a-bg-2);
+  --candy-border: var(--a-border);
+  --candy-shadow: var(--a-border);
+  --candy-coral: var(--a-accent);
+  --candy-blue: var(--a-accent-2);
+  --candy-sun: var(--a-accent);
+  --candy-mint: var(--a-accent-3);
+  --candy-pink: var(--a-accent-2);
+  --candy-purple: var(--a-accent-2);
+  --candy-lime: var(--a-accent-3);
+  --candy-wallpaper: var(--a-bg);
+  --candy-dots: var(--a-border);
+}
+
+/* Respect the user's explicit font choice from Settings if set */
+[data-os-skin]:not([data-os-skin="candy"]):not([data-font]) .os-experience {
+  --font-display: var(--a-font-display);
+  --font-ui: var(--a-font-ui);
+}

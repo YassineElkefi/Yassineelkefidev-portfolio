@@ -370,11 +370,27 @@
       "stamp": "VERIFIED",
       "id_footer": "Web · Mobile · Good UX"
     },
+    "skins": {
+      "switch": "Desktop skin",
+      "switched": "Skin changed",
+      "candy": "Candy",
+      "candy_note": "Bright & playful",
+      "field": "Field Deck (original)",
+      "field_note": "Rugged industrial console",
+      "monolith": "Monolith",
+      "monolith_note": "Swiss editorial / brutalist",
+      "cockpit": "Night Cockpit",
+      "cockpit_note": "Sleek aviation HUD",
+      "phosphor": "Phosphor 84",
+      "phosphor_note": "Retro CRT terminal"
+    },
     "settings": {
       "eyebrow": "CUSTOMIZE",
       "heading": "Make it yours",
       "subtitle": "Tweak the desk until it feels just right.",
       "appearance": "Appearance",
+      "skin": "Desktop skin",
+      "skin_desc": "Shell and apps transform together — compare live",
       "theme": "Desktop mood",
       "theme_desc": "Bright daylight or after-hours mode",
       "day": "Daylight",

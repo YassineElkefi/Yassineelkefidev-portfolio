@@ -1,0 +1,547 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   NIGHT COCKPIT — obsidian glass / aviation HUD · cyan + amber telemetry
+   ═══════════════════════════════════════════════════════════════════════ */
+[data-os-skin="cockpit"] .os-experience {
+  --sh-bg: #050A10;
+  --sh-panel: rgba(11, 22, 32, 0.9);
+  --sh-panel-2: rgba(18, 34, 47, 0.92);
+  --sh-line: rgba(87, 216, 245, 0.24);
+  --sh-line-strong: rgba(87, 216, 245, 0.62);
+  --sh-ink: #DCEEF6;
+  --sh-ink-soft: #7FA6BA;
+  --sh-accent: #57D8F5;
+  --sh-warn: #F5A524;
+  --sh-radius: 12px;
+  --sh-display: 'Space Grotesk', sans-serif;
+  --sh-mono: 'JetBrains Mono', monospace;
+  --sh-shadow: 0 22px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(87, 216, 245, 0.08);
+  background: var(--sh-bg);
+}
+[data-os-skin="cockpit"] .system-bar,
+[data-os-skin="cockpit"] .system-dropdown,
+[data-os-skin="cockpit"] .desktop-shortcuts,
+[data-os-skin="cockpit"] .desktop-widget,
+[data-os-skin="cockpit"] .desktop-dock,
+[data-os-skin="cockpit"] .desktop-notice,
+[data-os-skin="cockpit"] .desktop-context,
+[data-os-skin="cockpit"] .boot-panel,
+[data-os-skin="cockpit"] .welcome-card,
+[data-os-skin="cockpit"] .command-palette,
+[data-os-skin="cockpit"] .window-titlebar,
+[data-os-skin="cockpit"] .skin-switcher {
+  font-family: var(--sh-display);
+  letter-spacing: -0.015em;
+}
+[data-os-skin="cockpit"] .os-experience ::-webkit-scrollbar-thumb { background: rgba(87, 216, 245, 0.45); box-shadow: none; }
+
+/* Wallpaper: radar rings + horizon grid */
+[data-os-skin="cockpit"] .candy-wallpaper-decor {
+  background:
+    radial-gradient(circle at 72% 26%, rgba(87, 216, 245, 0.1) 0%, transparent 40%),
+    radial-gradient(circle at 20% 86%, rgba(245, 165, 36, 0.06) 0%, transparent 36%),
+    radial-gradient(circle at 50% 45%, #0E2130 0%, #070F18 58%, #04080D 100%);
+}
+[data-os-skin="cockpit"] .candy-wallpaper-decor::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-radial-gradient(circle at 74% 24%, transparent 0 56px, rgba(87, 216, 245, 0.075) 56px 57px, transparent 57px 114px);
+}
+[data-os-skin="cockpit"] .candy-wallpaper-decor::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: 0; height: 42%;
+  background-image:
+    linear-gradient(rgba(87, 216, 245, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(87, 216, 245, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+  transform: perspective(420px) rotateX(58deg);
+  transform-origin: bottom;
+  mask-image: linear-gradient(to top, black, transparent);
+}
+[data-os-skin="cockpit"][data-wallpaper="ocean"] .candy-wallpaper-decor { background: radial-gradient(circle at 72% 26%, rgba(87, 216, 245, 0.14), transparent 44%), linear-gradient(160deg, #0B2434, #050C14); }
+[data-os-skin="cockpit"][data-wallpaper="dusk"] .candy-wallpaper-decor { background: radial-gradient(circle at 72% 26%, rgba(245, 165, 36, 0.12), transparent 44%), linear-gradient(160deg, #1C1B2C, #070A12); }
+[data-os-skin="cockpit"][data-wallpaper="sand"] .candy-wallpaper-decor { background: radial-gradient(circle at 72% 26%, rgba(180, 225, 130, 0.1), transparent 44%), linear-gradient(160deg, #12241E, #060D0C); }
+[data-os-skin="cockpit"] .candy-wallpaper-decor .blob {
+  border: 1px solid rgba(87, 216, 245, 0.16);
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: none;
+  opacity: 1;
+  animation: none;
+}
+[data-os-skin="cockpit"] .candy-wallpaper-decor .blob-1 { width: 360px; height: 360px; left: -170px; top: 16%; }
+[data-os-skin="cockpit"] .candy-wallpaper-decor .blob-2 { width: 220px; height: 220px; right: 8%; top: 12%; border-style: dashed; }
+[data-os-skin="cockpit"] .candy-wallpaper-decor .blob-3,
+[data-os-skin="cockpit"] .candy-wallpaper-decor .blob-4 { display: none; }
+[data-os-skin="cockpit"] .candy-wallpaper-decor .doodle::after { content: '+'; color: var(--sh-accent); }
+[data-os-skin="cockpit"] .desktop-dots {
+  background-image: radial-gradient(rgba(87, 216, 245, 0.1) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: linear-gradient(to bottom, transparent, black 25%, black 75%, transparent);
+}
+
+/* System bar */
+[data-os-skin="cockpit"] .system-bar {
+  height: 54px;
+  padding: 0 22px;
+  background: rgba(6, 13, 20, 0.82);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--sh-line);
+  box-shadow: inset 0 1px 0 rgba(87, 216, 245, 0.08);
+  color: var(--sh-ink);
+}
+[data-os-skin="cockpit"] .system-brand { color: var(--sh-ink); gap: 10px; }
+[data-os-skin="cockpit"] .system-brand__mark {
+  width: 30px; height: 30px;
+  border: 1px solid var(--sh-line-strong);
+  border-radius: 8px;
+  background: linear-gradient(145deg, #193B4C, #0C2130);
+  color: var(--sh-accent);
+  box-shadow: 0 0 14px rgba(87, 216, 245, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  font-family: var(--sh-mono);
+  font-size: 16px;
+  font-weight: 700;
+}
+[data-os-skin="cockpit"] .system-brand__text {
+  font-family: var(--sh-display);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+[data-os-skin="cockpit"] .system-menu button {
+  border-radius: 7px;
+  font-family: var(--sh-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sh-ink-soft);
+}
+[data-os-skin="cockpit"] .system-menu button:hover { background: rgba(87, 216, 245, 0.12); color: var(--sh-accent); }
+[data-os-skin="cockpit"] .availability {
+  padding: 5px 11px;
+  border: 1px solid var(--sh-line);
+  border-radius: 99px;
+  background: rgba(87, 216, 245, 0.07);
+  font-family: var(--sh-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sh-ink-soft);
+}
+[data-os-skin="cockpit"] .availability i,
+[data-os-skin="cockpit"] .widget-status i,
+[data-os-skin="cockpit"] .welcome-status i {
+  width: 7px; height: 7px;
+  border: none;
+  background: var(--sh-accent);
+  box-shadow: 0 0 10px rgba(87, 216, 245, 0.85);
+}
+[data-os-skin="cockpit"] .system-icon-btn,
+[data-os-skin="cockpit"] .system-clock,
+[data-os-skin="cockpit"] .skin-switcher__trigger {
+  height: 32px;
+  border: 1px solid var(--sh-line);
+  border-radius: 8px;
+  background: rgba(14, 30, 43, 0.75);
+  color: var(--sh-ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+[data-os-skin="cockpit"] .skin-switcher__trigger {
+  padding: 0 10px;
+  gap: 6px;
+  font-family: var(--sh-mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--sh-accent);
+}
+[data-os-skin="cockpit"] .system-icon-btn:hover,
+[data-os-skin="cockpit"] .skin-switcher__trigger:hover {
+  transform: none;
+  border-color: var(--sh-line-strong);
+  background: rgba(87, 216, 245, 0.12);
+  box-shadow: 0 0 14px rgba(87, 216, 245, 0.18);
+}
+[data-os-skin="cockpit"] .system-clock {
+  padding: 0 12px;
+  font-family: var(--sh-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+[data-os-skin="cockpit"] .system-dropdown,
+[data-os-skin="cockpit"] .desktop-context,
+[data-os-skin="cockpit"] .skin-switcher__menu {
+  background: rgba(9, 20, 30, 0.96);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--sh-line-strong);
+  border-radius: 10px;
+  box-shadow: var(--sh-shadow);
+  color: var(--sh-ink);
+  animation: none;
+}
+[data-os-skin="cockpit"] .system-dropdown-title,
+[data-os-skin="cockpit"] .skin-switcher__title {
+  font-family: var(--sh-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sh-accent);
+}
+[data-os-skin="cockpit"] .system-dropdown button,
+[data-os-skin="cockpit"] .desktop-context button,
+[data-os-skin="cockpit"] .skin-switcher__item {
+  border-radius: 7px;
+  color: var(--sh-ink);
+  font-family: var(--sh-mono);
+  font-size: 11px;
+  letter-spacing: 0.03em;
+}
+[data-os-skin="cockpit"] .system-dropdown button:hover,
+[data-os-skin="cockpit"] .desktop-context button:hover,
+[data-os-skin="cockpit"] .skin-switcher__item:hover { background: rgba(87, 216, 245, 0.12); color: var(--sh-accent); }
+[data-os-skin="cockpit"] .skin-switcher__item.is-active { border-color: var(--sh-line-strong); background: rgba(87, 216, 245, 0.14); }
+[data-os-skin="cockpit"] .skin-switcher__copy strong,
+[data-os-skin="cockpit"] .skin-switcher__copy small { font-family: var(--sh-mono); }
+
+/* Desktop shortcuts: backlit modules */
+[data-os-skin="cockpit"] .desktop-shortcuts {
+  grid-template-columns: repeat(4, minmax(96px, 114px));
+  gap: 16px 14px;
+  padding: 88px 34px 20px;
+}
+[data-os-skin="cockpit"] .desktop-shortcut {
+  position: relative;
+  width: 114px;
+  padding: 20px 8px 13px;
+  border: 1px solid var(--sh-line);
+  border-radius: 10px;
+  background: rgba(11, 22, 32, 0.72);
+  backdrop-filter: blur(8px);
+  color: var(--sh-ink);
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+[data-os-skin="cockpit"] .desktop-shortcut::before {
+  content: attr(data-index);
+  position: absolute;
+  top: 6px; left: 10px;
+  font-family: var(--sh-mono);
+  font-size: 9px;
+  color: var(--sh-accent);
+  opacity: 0.8;
+}
+[data-os-skin="cockpit"] .desktop-shortcut span {
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: none;
+  font-family: var(--sh-mono);
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--sh-ink-soft);
+}
+[data-os-skin="cockpit"] .desktop-shortcut:hover {
+  transform: translateY(-3px);
+  border-color: var(--sh-line-strong);
+  box-shadow: 0 0 22px rgba(87, 216, 245, 0.16), inset 0 1px 0 rgba(87, 216, 245, 0.2);
+}
+[data-os-skin="cockpit"] .desktop-shortcut:hover span { color: var(--sh-ink); }
+[data-os-skin="cockpit"] .desktop-shortcut:hover .candy-icon { transform: none; box-shadow: 0 0 14px rgba(87, 216, 245, 0.2); border-color: var(--sh-line-strong); }
+
+/* App icons: backlit glass tiles */
+[data-os-skin="cockpit"] .candy-icon,
+[data-os-skin="cockpit"] .desktop-shortcut .candy-icon {
+  background: linear-gradient(150deg, rgba(26, 50, 66, 0.95), rgba(9, 20, 30, 0.96));
+  border: 1px solid var(--sh-line);
+  border-radius: 10px;
+  background: linear-gradient(150deg, rgba(26, 50, 66, 0.95), rgba(9, 20, 30, 0.96));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  color: var(--sh-accent);
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+[data-os-skin="cockpit"] .candy-icon__portrait { border: 1px solid var(--sh-line); background: #10222F; }
+[data-os-skin="cockpit"] .candy-icon__portrait img { filter: saturate(0.7) contrast(1.08) hue-rotate(165deg); }
+[data-os-skin="cockpit"] .candy-icon__folder { border: 1px solid var(--sh-line); background: #1D5C82; transform: none; }
+[data-os-skin="cockpit"] .candy-icon__photo img { filter: saturate(0.7) hue-rotate(165deg); }
+[data-os-skin="cockpit"] .candy-icon__terminal { border: 1px solid var(--sh-line-strong); background: #06121B; color: var(--sh-accent); transform: none; }
+[data-os-skin="cockpit"] .candy-icon__terminal-dots i { background: #2F5B6E; }
+[data-os-skin="cockpit"] .candy-icon__prompt { font-family: var(--sh-mono); color: var(--sh-accent); }
+
+/* HUD telemetry widget */
+[data-os-skin="cockpit"] .desktop-widget {
+  width: 258px;
+  padding: 18px;
+  border: 1px solid var(--sh-line-strong);
+  border-radius: var(--sh-radius);
+  background: rgba(9, 20, 30, 0.88);
+  backdrop-filter: blur(14px);
+  box-shadow: var(--sh-shadow), inset 0 1px 0 rgba(87, 216, 245, 0.14);
+  transform: none;
+  color: var(--sh-ink);
+}
+[data-os-skin="cockpit"] .widget-label,
+[data-os-skin="cockpit"] .widget-status,
+[data-os-skin="cockpit"] .widget-cta {
+  font-family: var(--sh-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+[data-os-skin="cockpit"] .widget-label { color: var(--sh-accent); }
+[data-os-skin="cockpit"] .widget-star {
+  width: 26px; height: 26px;
+  border: 1px solid var(--sh-line-strong);
+  border-radius: 50%;
+  background: rgba(87, 216, 245, 0.1);
+  color: transparent;
+  font-family: var(--sh-mono);
+}
+[data-os-skin="cockpit"] .widget-star::after { content: '↗'; color: var(--sh-accent); font-size: 13px; }
+[data-os-skin="cockpit"] .widget-avatar { border: 1px solid var(--sh-line-strong); border-radius: 8px; background: #10222F; }
+[data-os-skin="cockpit"] .widget-avatar img { filter: saturate(0.7) contrast(1.08) hue-rotate(165deg); }
+[data-os-skin="cockpit"] .widget-person strong { font-family: var(--sh-display); font-size: 16px; letter-spacing: 0.01em; }
+[data-os-skin="cockpit"] .widget-person p { font-family: var(--sh-mono); font-size: 10px; text-transform: uppercase; color: var(--sh-ink-soft); }
+[data-os-skin="cockpit"] .widget-rule { height: 1px; margin: 14px 0; background: var(--sh-line); }
+[data-os-skin="cockpit"] .widget-note { font-size: 12px; color: var(--sh-ink-soft); }
+[data-os-skin="cockpit"] .widget-cta {
+  border: 1px solid var(--sh-line-strong);
+  border-radius: 8px;
+  background: rgba(87, 216, 245, 0.14);
+  color: var(--sh-accent);
+  box-shadow: none;
+}
+[data-os-skin="cockpit"] .widget-cta:hover { transform: none; background: rgba(87, 216, 245, 0.24); box-shadow: 0 0 18px rgba(87, 216, 245, 0.22); }
+
+/* Notice */
+[data-os-skin="cockpit"] .desktop-notice {
+  padding: 9px 10px 9px 14px;
+  border: 1px solid var(--sh-line-strong);
+  border-left: 3px solid var(--sh-accent);
+  border-radius: 8px;
+  background: rgba(9, 20, 30, 0.95);
+  box-shadow: 0 0 22px rgba(87, 216, 245, 0.16);
+  font-family: var(--sh-mono);
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  color: var(--sh-ink);
+  animation: none;
+}
+[data-os-skin="cockpit"] .desktop-notice button { background: rgba(87, 216, 245, 0.12); color: var(--sh-accent); border-radius: 5px; }
+
+/* Dock: glass instrument cluster */
+[data-os-skin="cockpit"] .desktop-dock {
+  color: var(--sh-ink);
+  padding: 8px 12px;
+  border: 1px solid var(--sh-line-strong);
+  border-radius: 14px;
+  background: rgba(7, 16, 24, 0.86);
+  backdrop-filter: blur(16px);
+  box-shadow: var(--sh-shadow), inset 0 1px 0 rgba(87, 216, 245, 0.14);
+}
+[data-os-skin="cockpit"] .dock-app:hover { transform: translateY(-7px); }
+[data-os-skin="cockpit"] .dock-app:hover .candy-icon { box-shadow: 0 0 18px rgba(87, 216, 245, 0.25); }
+[data-os-skin="cockpit"] .dock-app.is-open::after {
+  bottom: -4px;
+  width: 16px; height: 2px;
+  border: none;
+  border-radius: 0;
+  background: var(--sh-accent);
+  box-shadow: 0 0 10px var(--sh-accent);
+}
+[data-os-skin="cockpit"] .dock-app--palette {
+  border: 1px solid var(--sh-line);
+  border-radius: 8px;
+  background: rgba(87, 216, 245, 0.08);
+  box-shadow: none;
+  color: var(--sh-accent);
+}
+[data-os-skin="cockpit"] .dock-divider { background: var(--sh-line); }
+[data-os-skin="cockpit"] .dock-app[data-tooltip]::before {
+  border: 1px solid var(--sh-line-strong);
+  border-radius: 7px;
+  background: rgba(9, 20, 30, 0.96);
+  box-shadow: none;
+  font-family: var(--sh-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  color: var(--sh-accent);
+}
+
+/* Command palette */
+[data-os-skin="cockpit"] .command-backdrop { background: rgba(3, 8, 13, 0.76); backdrop-filter: blur(7px); }
+[data-os-skin="cockpit"] .command-palette {
+  border: 1px solid var(--sh-line-strong);
+  border-radius: 12px;
+  background: rgba(9, 20, 30, 0.97);
+  box-shadow: var(--sh-shadow), 0 0 40px rgba(87, 216, 245, 0.12);
+  color: var(--sh-ink);
+  animation: none;
+}
+[data-os-skin="cockpit"] .command-search { border-bottom: 1px solid var(--sh-line); background: rgba(18, 34, 47, 0.7); }
+[data-os-skin="cockpit"] .command-search__icon { color: var(--sh-accent); }
+[data-os-skin="cockpit"] .command-search input { font-family: var(--sh-mono); font-size: 14px; color: var(--sh-ink); }
+[data-os-skin="cockpit"] .command-search kbd,
+[data-os-skin="cockpit"] .command-results kbd,
+[data-os-skin="cockpit"] .command-footer kbd { border: 1px solid var(--sh-line); border-radius: 5px; background: rgba(9, 20, 30, 0.9); font-family: var(--sh-mono); color: var(--sh-ink-soft); }
+[data-os-skin="cockpit"] .command-results button { border: 1px solid transparent; border-radius: 8px; color: var(--sh-ink); }
+[data-os-skin="cockpit"] .command-results button.active,
+[data-os-skin="cockpit"] .command-results button:hover {
+  background: rgba(87, 216, 245, 0.12);
+  border-color: var(--sh-line-strong);
+  box-shadow: 0 0 16px rgba(87, 216, 245, 0.1);
+}
+[data-os-skin="cockpit"] .command-results button b { font-family: var(--sh-mono); font-size: 12px; text-transform: uppercase; }
+[data-os-skin="cockpit"] .command-results button small { font-family: var(--sh-mono); font-size: 10px; color: var(--sh-ink-soft); }
+[data-os-skin="cockpit"] .command-footer { border-top: 1px solid var(--sh-line); font-family: var(--sh-mono); font-size: 10px; color: var(--sh-ink-soft); }
+
+/* Boot */
+[data-os-skin="cockpit"] .boot-panel {
+  width: min(480px, 100%);
+  padding: 28px;
+  border: 1px solid var(--sh-line-strong);
+  border-radius: 12px;
+  background: rgba(9, 20, 30, 0.95);
+  backdrop-filter: blur(16px);
+  box-shadow: var(--sh-shadow), 0 0 50px rgba(87, 216, 245, 0.1);
+  color: var(--sh-ink);
+  animation: none;
+}
+[data-os-skin="cockpit"] .boot-brand { border-bottom: 1px solid var(--sh-line); }
+[data-os-skin="cockpit"] .boot-mark {
+  width: 48px; height: 48px;
+  border: 1px solid var(--sh-line-strong);
+  border-radius: 10px;
+  background: rgba(87, 216, 245, 0.12);
+  color: var(--sh-accent);
+  box-shadow: 0 0 18px rgba(87, 216, 245, 0.2);
+  font-family: var(--sh-mono);
+  font-size: 24px;
+}
+[data-os-skin="cockpit"] .boot-brand strong { font-family: var(--sh-display); font-size: 22px; letter-spacing: 0.08em; }
+[data-os-skin="cockpit"] .boot-brand small { font-family: var(--sh-mono); font-size: 10px; letter-spacing: 0.08em; color: var(--sh-accent); }
+[data-os-skin="cockpit"] .boot-line { font-family: var(--sh-mono); font-size: 11px; color: var(--sh-ink-soft); }
+[data-os-skin="cockpit"] .boot-line.is-done { color: var(--sh-ink); }
+[data-os-skin="cockpit"] .boot-bullet { width: 20px; height: 20px; border: 1px solid var(--sh-line); border-radius: 50%; background: rgba(87, 216, 245, 0.06); }
+[data-os-skin="cockpit"] .boot-bullet i { background: #3E6274; }
+[data-os-skin="cockpit"] .boot-line.is-done .boot-bullet { border-color: var(--sh-accent); background: rgba(87, 216, 245, 0.22); color: var(--sh-accent); }
+[data-os-skin="cockpit"] .boot-progress { height: 5px; border: 1px solid var(--sh-line); border-radius: 99px; background: rgba(87, 216, 245, 0.06); }
+[data-os-skin="cockpit"] .boot-progress > div { border-radius: 99px; background: linear-gradient(90deg, #1E7FA0, var(--sh-accent)); box-shadow: 0 0 12px rgba(87, 216, 245, 0.5); }
+[data-os-skin="cockpit"] .boot-ready { font-family: var(--sh-mono); font-size: 11px; letter-spacing: 0.14em; color: var(--sh-accent); }
+[data-os-skin="cockpit"] .boot-skip { font-family: var(--sh-mono); font-size: 11px; text-transform: uppercase; }
+
+/* Welcome */
+[data-os-skin="cockpit"] .welcome-card {
+  width: min(960px, 100%);
+  gap: 36px;
+  padding: 34px;
+  border: 1px solid var(--sh-line-strong);
+  border-radius: 14px;
+  background: rgba(9, 20, 30, 0.94);
+  backdrop-filter: blur(18px);
+  box-shadow: var(--sh-shadow), 0 0 50px rgba(87, 216, 245, 0.1);
+  color: var(--sh-ink);
+}
+[data-os-skin="cockpit"] .welcome-portrait { padding: 16px 10px 8px; }
+[data-os-skin="cockpit"] .welcome-photo-frame {
+  width: min(260px, 100%);
+  border: 1px solid var(--sh-line-strong);
+  border-radius: 10px;
+  background: #10222F;
+  box-shadow: 0 0 26px rgba(87, 216, 245, 0.12);
+  transform: none;
+}
+[data-os-skin="cockpit"] .welcome-photo-frame img { filter: saturate(0.7) contrast(1.08) hue-rotate(165deg); }
+[data-os-skin="cockpit"] .welcome-sticker--hi {
+  top: 2px; left: 0;
+  padding: 5px 11px;
+  border: 1px solid var(--sh-line-strong);
+  border-radius: 6px;
+  background: rgba(87, 216, 245, 0.14);
+  box-shadow: none;
+  font-family: var(--sh-mono);
+  font-size: 10px;
+  letter-spacing: 0.07em;
+  color: var(--sh-accent);
+  transform: none;
+}
+[data-os-skin="cockpit"] .welcome-status {
+  margin-top: 18px;
+  padding: 6px 12px;
+  border: 1px solid var(--sh-line);
+  border-radius: 99px;
+  background: rgba(87, 216, 245, 0.06);
+  box-shadow: none;
+  font-family: var(--sh-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+}
+[data-os-skin="cockpit"] .welcome-eyebrow {
+  padding: 5px 11px;
+  border: 1px solid var(--sh-line);
+  border-radius: 99px;
+  background: rgba(87, 216, 245, 0.08);
+  box-shadow: none;
+  font-family: var(--sh-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--sh-accent);
+}
+[data-os-skin="cockpit"] .welcome-copy h1 { font-family: var(--sh-display); font-size: clamp(36px, 4.4vw, 54px); font-weight: 700; line-height: 1.02; }
+[data-os-skin="cockpit"] .welcome-copy h1 span { color: var(--sh-accent); text-shadow: 0 0 26px rgba(87, 216, 245, 0.3); }
+[data-os-skin="cockpit"] .welcome-name { font-family: var(--sh-display); font-size: 20px; }
+[data-os-skin="cockpit"] .welcome-role { font-family: var(--sh-mono); font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--sh-accent); }
+[data-os-skin="cockpit"] .welcome-subtitle { color: var(--sh-ink-soft); }
+[data-os-skin="cockpit"] .welcome-primary,
+[data-os-skin="cockpit"] .welcome-secondary {
+  border-radius: 8px;
+  border: 1px solid var(--sh-line-strong);
+  box-shadow: none;
+  font-family: var(--sh-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+[data-os-skin="cockpit"] .welcome-primary { background: var(--sh-accent); color: #06131C; box-shadow: 0 0 22px rgba(87, 216, 245, 0.28); }
+[data-os-skin="cockpit"] .welcome-secondary { background: rgba(87, 216, 245, 0.08); color: var(--sh-ink); }
+[data-os-skin="cockpit"] .welcome-primary:hover,
+[data-os-skin="cockpit"] .welcome-secondary:hover { transform: none; box-shadow: 0 0 28px rgba(87, 216, 245, 0.3); }
+[data-os-skin="cockpit"] .welcome-link { font-family: var(--sh-mono); font-size: 11px; text-transform: uppercase; color: var(--sh-ink-soft); }
+[data-os-skin="cockpit"] .welcome-mini-apps { border-top: 1px solid var(--sh-line); }
+[data-os-skin="cockpit"] .welcome-mini-apps > span { font-family: var(--sh-mono); font-size: 10px; text-transform: uppercase; color: var(--sh-ink-soft); }
+
+/* Window chrome */
+[data-os-skin="cockpit"] .os-window {
+  border: 1px solid var(--sh-line-strong);
+  border-radius: 12px;
+  box-shadow: var(--sh-shadow);
+  animation: none;
+}
+[data-os-skin="cockpit"] .window-titlebar {
+  height: 42px;
+  padding: 0 10px 0 14px;
+  background: rgba(11, 24, 35, 0.95);
+  border-bottom: 1px solid var(--sh-line);
+  color: var(--sh-ink);
+}
+[data-os-skin="cockpit"] .window-title {
+  font-family: var(--sh-mono);
+  font-size: 11px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--sh-ink);
+}
+[data-os-skin="cockpit"] .window-controls { gap: 5px; }
+[data-os-skin="cockpit"] .window-controls button {
+  width: 26px; height: 26px;
+  border: 1px solid var(--sh-line);
+  border-radius: 7px;
+  background: rgba(87, 216, 245, 0.06);
+  color: var(--sh-ink-soft);
+  box-shadow: none;
+}
+[data-os-skin="cockpit"] .window-controls button:hover { transform: none; border-color: var(--sh-line-strong); color: var(--sh-accent); background: rgba(87, 216, 245, 0.16); }
+[data-os-skin="cockpit"] .window-controls .window-close:hover { border-color: var(--sh-warn); background: rgba(245, 165, 36, 0.2); color: var(--sh-warn); }
+[data-os-skin="cockpit"] .window-resize::after { border-color: var(--sh-accent); border-width: 1px; opacity: 0.6; }

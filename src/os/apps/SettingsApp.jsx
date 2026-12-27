@@ -5,6 +5,7 @@ import { Moon, Sparkles, Sun, Volume2, Wand2, Zap } from 'lucide-react'
 import { useTheme } from '../../context/ThemeContext'
 import { playSystemSound } from '../systemSound'
 import AppHeader from './AppHeader'
+import { SKIN_LIST } from '../shellCopy'
 
 const FONTS = [
   ['plex', 'font_plex', 'Aa Plex'],
@@ -26,7 +27,7 @@ const Toggle = ({ active, onToggle, label }) => (
 )
 
 const SettingsApp = () => {
-  const { osTheme, setOsThemeMode, font, setFont, wallpaper, setWallpaper } = useTheme()
+  const { osTheme, setOsThemeMode, osSkin, setOsSkin, font, setFont, wallpaper, setWallpaper } = useTheme()
   const { t, i18n } = useTranslation()
   const [reducedMotion, setReducedMotion] = useState(localStorage.getItem('yassine-reduced-motion') === 'true')
   const [animations, setAnimations] = useState(localStorage.getItem('yassine-animations') !== 'false')
@@ -64,32 +65,61 @@ const SettingsApp = () => {
         <section className="settings-section">
           <h3 className="candy-section-label"><Wand2 size={14} /> {t('os.settings.appearance')}</h3>
 
-          <div className="settings-row">
+          <div className="settings-row settings-row--skins">
             <div className="settings-row__info">
-              <strong>{t('os.settings.theme')}</strong>
-              <span>{t('os.settings.theme_desc')}</span>
+              <strong>{t('os.settings.skin')}</strong>
+              <span>{t('os.settings.skin_desc')}</span>
             </div>
-            <div className="settings-theme-choices">
-              <button
-                type="button"
-                className={`settings-theme-card ${osTheme === 'day' ? 'is-active' : ''}`}
-                onClick={() => setOsThemeMode('day')}
-                aria-pressed={osTheme === 'day'}
-              >
-                <span className="settings-theme-card__art settings-theme-card__art--day"><Sun size={20} /></span>
-                <strong>{t('os.settings.day')}</strong>
-              </button>
-              <button
-                type="button"
-                className={`settings-theme-card ${osTheme === 'night' ? 'is-active' : ''}`}
-                onClick={() => setOsThemeMode('night')}
-                aria-pressed={osTheme === 'night'}
-              >
-                <span className="settings-theme-card__art settings-theme-card__art--night"><Moon size={20} /></span>
-                <strong>{t('os.settings.night')}</strong>
-              </button>
+            <div className="settings-skins">
+              {SKIN_LIST.map((skin) => (
+                <button
+                  type="button"
+                  key={skin.id}
+                  className={`settings-skin settings-skin--${skin.id} ${osSkin === skin.id ? 'is-active' : ''}`}
+                  onClick={() => setOsSkin(skin.id)}
+                  aria-pressed={osSkin === skin.id}
+                  title={t(skin.labelKey)}
+                >
+                  <span className="settings-skin__art" aria-hidden="true">
+                    <i className="settings-skin__bar" />
+                    <i className="settings-skin__tile" />
+                    <i className="settings-skin__tile" />
+                    <i className="settings-skin__dock" />
+                  </span>
+                  <strong>{t(skin.labelKey)}</strong>
+                </button>
+              ))}
             </div>
           </div>
+
+          {osSkin === 'candy' && (
+            <div className="settings-row">
+              <div className="settings-row__info">
+                <strong>{t('os.settings.theme')}</strong>
+                <span>{t('os.settings.theme_desc')}</span>
+              </div>
+              <div className="settings-theme-choices">
+                <button
+                  type="button"
+                  className={`settings-theme-card ${osTheme === 'day' ? 'is-active' : ''}`}
+                  onClick={() => setOsThemeMode('day')}
+                  aria-pressed={osTheme === 'day'}
+                >
+                  <span className="settings-theme-card__art settings-theme-card__art--day"><Sun size={20} /></span>
+                  <strong>{t('os.settings.day')}</strong>
+                </button>
+                <button
+                  type="button"
+                  className={`settings-theme-card ${osTheme === 'night' ? 'is-active' : ''}`}
+                  onClick={() => setOsThemeMode('night')}
+                  aria-pressed={osTheme === 'night'}
+                >
+                  <span className="settings-theme-card__art settings-theme-card__art--night"><Moon size={20} /></span>
+                  <strong>{t('os.settings.night')}</strong>
+                </button>
+              </div>
+            </div>
+          )}
 
           <div className="settings-row">
             <div className="settings-row__info">

@@ -2,13 +2,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Search, Sparkles } from 'lucide-react'
 import { useWindowManager } from './WindowManager'
-import { useTranslation } from 'react-i18next'
 import AppIcon from './AppIcon'
+import { useShellCopy } from './shellCopy'
 
 const paletteApps = ['about', 'projects', 'experience', 'technology', 'terminal', 'contact', 'resume', 'settings']
 
 const CommandPalette = ({ open, onClose, appRegistry }) => {
-  const { t } = useTranslation()
+  const copy = useShellCopy()
   const [query, setQuery] = useState('')
   const [selected, setSelected] = useState(0)
   const inputRef = useRef(null)
@@ -17,9 +17,9 @@ const CommandPalette = ({ open, onClose, appRegistry }) => {
   const items = useMemo(() => {
     const normalized = query.trim().toLowerCase()
     return paletteApps
-      .map((id) => ({ id, label: t(`os.apps.${id}`), type: t('os.command.enter') }))
+      .map((id) => ({ id, label: copy.appLabel(id), type: copy.command.enter || 'Application' }))
       .filter((item) => !normalized || item.label.toLowerCase().includes(normalized) || item.id.includes(normalized))
-  }, [query, t])
+  }, [query, copy])
 
   useEffect(() => {
     if (open) {
@@ -58,7 +58,7 @@ const CommandPalette = ({ open, onClose, appRegistry }) => {
         className="command-palette"
         role="dialog"
         aria-modal="true"
-        aria-label={t('os.command.palette')}
+        aria-label={copy.command.palette}
         onPointerDown={(event) => event.stopPropagation()}
       >
         <div className="command-search">
@@ -68,8 +68,8 @@ const CommandPalette = ({ open, onClose, appRegistry }) => {
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder={t('os.command.search')}
-            aria-label={t('os.command.search')}
+            placeholder={copy.command.search}
+            aria-label={copy.command.search}
           />
           <kbd>ESC</kbd>
         </div>
@@ -90,12 +90,12 @@ const CommandPalette = ({ open, onClose, appRegistry }) => {
             </button>
           ))}
           {items.length === 0 && (
-            <div className="command-empty"><Sparkles size={16} /> {t('os.command.no_results')}</div>
+            <div className="command-empty"><Sparkles size={16} /> {copy.command.no_results}</div>
           )}
         </div>
         <div className="command-footer">
-          <span><kbd>↑</kbd> <kbd>↓</kbd> {t('os.command.navigate')}</span>
-          <span><kbd>↵</kbd> {t('os.command.open')}</span>
+          <span><kbd>↑</kbd> <kbd>↓</kbd> {copy.command.navigate}</span>
+          <span><kbd>↵</kbd> {copy.command.open}</span>
         </div>
       </section>
     </div>

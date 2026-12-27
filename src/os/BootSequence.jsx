@@ -2,10 +2,10 @@
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Check, Sparkles } from 'lucide-react'
-import { useTranslation } from 'react-i18next'
+import { useShellCopy } from './shellCopy'
 
 const BootSequence = ({ onComplete }) => {
-  const { t } = useTranslation()
+  const copy = useShellCopy()
   const [activeStep, setActiveStep] = useState(0)
 
   useEffect(() => {
@@ -25,7 +25,7 @@ const BootSequence = ({ onComplete }) => {
     }
   }, [onComplete])
 
-  const steps = [1, 2, 3, 4, 5].map((index) => t(`os.boot.step_${index}`))
+  const steps = copy.boot.steps
 
   return (
     <motion.main
@@ -52,8 +52,8 @@ const BootSequence = ({ onComplete }) => {
             Y
           </motion.span>
           <div>
-            <strong>{t('os.boot.title')}</strong>
-            <small>{t('os.boot.subtitle')}</small>
+            <strong>{copy.boot.title}</strong>
+            <small>{copy.boot.subtitle}</small>
           </div>
           <Sparkles className="boot-sparkle" size={20} />
         </div>
@@ -77,11 +77,11 @@ const BootSequence = ({ onComplete }) => {
         </div>
 
         {activeStep >= steps.length && (
-          <div className="boot-ready">{t('os.boot.ready')}</div>
+          <div className="boot-ready">{copy.boot.ready}</div>
         )}
 
         <button className="boot-skip" type="button" onClick={onComplete}>
-          {t('os.boot.skip')}
+          {copy.boot.skip}
         </button>
       </section>
     </motion.main>
