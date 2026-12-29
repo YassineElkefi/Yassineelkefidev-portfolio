@@ -35,6 +35,7 @@ import project16 from "../assets/projects/project-16.webp";
 import project17 from "../assets/projects/project-17.webp";
 import project18 from "../assets/projects/project-18.webp";
 import project19 from "../assets/projects/project-19.webp";
+import project20 from "../assets/projects/project-20.webp";
 
 import screenshotIslami1 from "../assets/screenshots/islami/islami-1.webp";
 import screenshotIslami2 from "../assets/screenshots/islami/islami-2.webp";
@@ -117,6 +118,32 @@ import screenshotXAMPPControlPanel2 from "../assets/screenshots/xampp-control-pa
 import screenshotXAMPPControlPanel3 from "../assets/screenshots/xampp-control-panel/xampp-control-panel-3.webp";
 import screenshotXAMPPControlPanel4 from "../assets/screenshots/xampp-control-panel/xampp-control-panel-4.webp";
 import screenshotXAMPPControlPanel5 from "../assets/screenshots/xampp-control-panel/xampp-control-panel-5.webp";
+
+import screenshotVerve1 from "../assets/screenshots/verve/verve-1.webp";
+import screenshotVerve2 from "../assets/screenshots/verve/verve-2.webp";
+import screenshotVerve3 from "../assets/screenshots/verve/verve-3.webp";
+import screenshotVerve4 from "../assets/screenshots/verve/verve-4.webp";
+import screenshotVerve5 from "../assets/screenshots/verve/verve-5.webp";
+import screenshotVerve6 from "../assets/screenshots/verve/verve-6.webp";
+import screenshotVerve7 from "../assets/screenshots/verve/verve-7.webp";
+import screenshotVerve8 from "../assets/screenshots/verve/verve-8.webp";
+import screenshotVerve9 from "../assets/screenshots/verve/verve-9.webp";
+import screenshotVerve10 from "../assets/screenshots/verve/verve-10.webp";
+import screenshotVerve11 from "../assets/screenshots/verve/verve-11.webp";
+import screenshotVerve12 from "../assets/screenshots/verve/verve-12.webp";
+import screenshotVerve13 from "../assets/screenshots/verve/verve-13.webp";
+import screenshotVerve14 from "../assets/screenshots/verve/verve-14.webp";
+import screenshotVerve15 from "../assets/screenshots/verve/verve-15.webp";
+import screenshotVerve16 from "../assets/screenshots/verve/verve-16.webp";
+import screenshotVerve17 from "../assets/screenshots/verve/verve-17.webp";
+import screenshotVerve18 from "../assets/screenshots/verve/verve-18.webp";
+import screenshotVerve19 from "../assets/screenshots/verve/verve-19.webp";
+import screenshotVerve20 from "../assets/screenshots/verve/verve-20.webp";
+import screenshotVerve21 from "../assets/screenshots/verve/verve-21.webp";
+import screenshotVerve22 from "../assets/screenshots/verve/verve-22.webp";
+import screenshotVerve23 from "../assets/screenshots/verve/verve-23.webp";
+import screenshotVerve24 from "../assets/screenshots/verve/verve-24.webp";
+import screenshotVerve25 from "../assets/screenshots/verve/verve-25.webp";
 
 export const EXPERIENCES = [
   {
@@ -407,6 +434,25 @@ export const PERSONAL_PROJECTS = [
     demoUrl: "https://xampp-control-website.vercel.app/",
     featured: true
   },
+  {
+    i18nKey: "verve",
+    image: project20,
+    technologies: ["Next.js", "Tailwindcss", "TypeScript"],
+    githubRepo: "https://github.com/YassineElkefi/Verve",
+    status: "public",
+    icon: Globe,
+    tag: "Web",
+    accent: "#7F00FF",
+    demo: "slideshow",
+    screenshots: [
+      screenshotVerve1,screenshotVerve2,screenshotVerve3,screenshotVerve4,screenshotVerve5,
+      screenshotVerve6,screenshotVerve7,screenshotVerve8,screenshotVerve9,screenshotVerve10,
+      screenshotVerve11,screenshotVerve12,screenshotVerve13,screenshotVerve14,screenshotVerve15,
+      screenshotVerve16,screenshotVerve17,screenshotVerve18,screenshotVerve19,screenshotVerve20,
+      screenshotVerve21,screenshotVerve22,screenshotVerve23,screenshotVerve24,screenshotVerve25
+    ],
+    featured: true
+  }
 
 ];
 

@@ -173,6 +173,10 @@
       "xampp-control-website": {
         "title": "موقع XAMPP Control Panel",
         "description": "هذا المشروع عبارة عن موقع تعريفي من صفحة واحدة مخصص للترويج لتطبيق سطح المكتب وتوفير إمكانية تحميله. تتضمن الصفحة الرئيسية أبرز الميزات، وقسمًا لتحميل النسخة المناسبة حسب بنية المعالج، ومتطلبات النظام."
+      },
+      "verve": {
+        "title": "Verve.",
+        "description": "Verve هو تطبيق لتعلم اللغات مبني على فكرة بسيطة: يجب أن يكون تعلم لغة جديدة متاحًا وممتعًا وفعّالًا حقًا."
       }
     }
   },
@@ -194,7 +198,286 @@
     "form_message_placeholder": "أخبرني عن مشروعك...",
     "form_send": "إرسال الرسالة"
   },
+  "os": {
+    "apps": {
+      "about": "نبذة عني",
+      "projects": "صندوق المشاريع",
+      "experience": "رحلة الخبرة",
+      "technology": "ملعب التقنيات",
+      "terminal": "طرفية مرحة",
+      "contact": "قل مرحباً",
+      "resume": "سيرتي الذاتية",
+      "settings": "التخصيص"
+    },
+    "boot": {
+      "title": "YASSINE.OS",
+      "subtitle": "2.0 · إصدار Play",
+      "step_1": "تشغيل المكتب",
+      "step_2": "ترتيب أكثر من 19 مشروعاً",
+      "step_3": "تلميع أيقونات التطبيقات",
+      "step_4": "ضبط الأجواء",
+      "step_5": "جاهز للانطلاق!",
+      "ready": "كل شيء جاهز · لنبدأ!",
+      "skip": "تخطي المقدمة"
+    },
+    "welcome": {
+      "badge": "أهلاً، أنا ياسين!",
+      "available": "متاح للفرص المهنية",
+      "eyebrow": "YASSINE.OS 2.0 / إصدار PLAY",
+      "title": "مرحباً بك في",
+      "title_accent": "مساحتي الخاصة!",
+      "role": "مهندس برمجيات · مطور Full-Stack · بنّاء فضولي",
+      "subtitle": "تجول في مكتبي، افتح بعض التطبيقات واشعر أنك في بيتك.",
+      "enter": "ادخل إلى المكتب",
+      "explore": "استكشف المشاريع",
+      "download": "حمّل سيرتي",
+      "quick_launch": "تشغيل سريع:"
+    },
+    "desktop": {
+      "system": "النظام",
+      "applications": "التطبيقات",
+      "workspace": "مساحة العمل",
+      "available": "متاح",
+      "profile": "عنّي",
+      "status": "الحالة",
+      "open_to_work": "متاح للعمل",
+      "search": "بحث",
+      "notifications": "الإشعارات",
+      "no_notifications": "لا إشعارات جديدة — فقط أجواء جميلة!",
+      "open": "فتح",
+      "opened_notice": "{{app}} مفتوح الآن!",
+      "logout": "العودة للترحيب",
+      "logout_confirm": "العودة إلى شاشة الترحيب",
+      "switch_experience": "تبديل التجربة",
+      "greeting": "مرحباً، أنا ياسين!",
+      "role_short": "مهندس برمجيات",
+      "currently": "أبني حالياً أشياء مرحة للويب.",
+      "say_hi": "قل مرحباً"
+    },
+    "context": {
+      "open_palette": "فتح لوحة الأوامر",
+      "open_app": "فتح {{app}}"
+    },
+    "command": {
+      "palette": "لوحة الأوامر",
+      "search": "أي تطبيق نفتح؟",
+      "no_results": "لا توجد تطبيقات مطابقة",
+      "enter": "تطبيق",
+      "navigate": "للتنقل",
+      "open": "للفتح"
+    },
+    "about": {
+      "eyebrow": "مرحباً / نبذة عني",
+      "greeting": "سعيد بلقائك!",
+      "subtitle": "بطاقة صغيرة بالأساسيات — وبعض التفاصيل الممتعة.",
+      "name": "ياسين الكافي",
+      "quote": "لا أكتفي بكتابة الشيفرة؛ أستمتع بفهم الأنظمة الكامنة وراءها.",
+      "years": "سنوات برمجة",
+      "projects": "مشروعاً منجزاً",
+      "internships": "تدريبات",
+      "curiosity": "فضول لا ينتهي",
+      "stats_label": "أرقام سريعة",
+      "fullstack": "Full-Stack",
+      "web_mobile": "ويب وموبايل",
+      "engineering": "هندسة البرمجيات",
+      "architecture": "البنية وواجهات API",
+      "problem_solver": "حل المشكلات",
+      "technical_thinking": "تفكير تقني",
+      "see_projects": "شاهد مشاريعي",
+      "say_hello": "قل مرحباً",
+      "footer_note": "صُنع بفضول وقهوة وحب للواجهات المرحة."
+    },
+    "projects": {
+      "eyebrow": "صندوق المشاريع",
+      "heading": "أشياء بنيتها",
+      "subtitle": "اختر تصنيفاً، ابحث عن تقنية أو ارمِ النرد لمفاجأة.",
+      "live_preview": "معاينة مباشرة",
+      "screenshots": "لقطات الشاشة",
+      "source": "المصدر",
+      "open_browser": "فتح في المتصفح",
+      "loading": "جارٍ تحميل المعاينة...",
+      "screenshot_alt": "لقطة {{number}} من {{title}}",
+      "all": "الكل",
+      "featured": "المميزة",
+      "search": "ابحث عن مشروع أو تقنية...",
+      "surprise": "فاجئني",
+      "no_results": "لا شيء هنا بعد — جرّب تصنيفاً آخر!"
+    },
+    "technology": {
+      "eyebrow": "ملعب التقنيات",
+      "heading": "صندوق أدواتي",
+      "subtitle": "اضغط على أي مربّع لتعرف مستواي فيه.",
+      "all": "الكل",
+      "search": "ابحث عن تقنية...",
+      "no_results": "لا توجد أداة مطابقة في الصندوق!",
+      "proficiency": "مستوى الإتقان",
+      "advanced": "متقدم",
+      "working": "معرفة جيدة",
+      "beginner": "في البداية",
+      "related": "في نفس العائلة",
+      "see_projects": "شاهد ما أبنيه بها",
+      "description": "{{name}} جزء من أدواتي الأساسية في {{category}}، وقد استخدمتها في مشاريع موثّقة."
+    },
+    "experience": {
+      "eyebrow": "رحلة الخبرة",
+      "heading": "المسار حتى الآن",
+      "subtitle": "كل فصل أضاف أداة جديدة إلى حقيبتي.",
+      "chapters_title": "ارتقِ مستوى، فصلاً بعد فصل",
+      "chapters_sub": "من أول تدريب إلى تطوير Full-Stack.",
+      "chapters": "فصول"
+    },
+    "terminal": {
+      "eyebrow": "طرفية مرحة",
+      "heading": "تجوّل قليلاً",
+      "subtitle": "اكتب أمراً أو اضغط على أحد الاختصارات.",
+      "intro": "اكتب \"help\" لاكتشاف ما يمكن لهذه اللعبة الصغيرة فعله.",
+      "exit_hint": "استخدم زر الإغلاق في النافذة للمغادرة.",
+      "help": "help · whoami · about · projects · stack · experience · contact · resume · coffee · dance · clear · exit",
+      "whoami": "ياسين الكافي — مهندس برمجيات / مطور Full-Stack",
+      "about": "أحب فهم الأنظمة الكامنة وراء الشيفرة.",
+      "projects": "{{pro}} مهنية · {{personal}} شخصية",
+      "featured": "Portfolio · Verve · LexiQ · Expenza · XAMPP Control Panel",
+      "stack": "React · Next.js · TypeScript · NestJS · GraphQL · PostgreSQL · Flutter",
+      "experience": "{{count}} خبرات مهنية موثّقة",
+      "resume": "السيرتان الإنجليزية والفرنسية بانتظارك في «سيرتي الذاتية».",
+      "coffee": "☕ أُحضّر الأفكار... تُقدَّم مع شيفرة نظيفة.",
+      "dance": "✦ \\(^_^)/ ✦  أجواء جميلة في الطريق!",
+      "unknown": "الأمر غير موجود: {{command}} (جرّب \"help\")",
+      "quick": "أوامر سريعة:"
+    },
+    "contact": {
+      "eyebrow": "قل مرحباً",
+      "heading": "لنصنع شيئاً ممتعاً",
+      "status": "الحالة:",
+      "waiting": "بانتظار رسالتك",
+      "location": "الموقع",
+      "phone": "الهاتف",
+      "email": "البريد الإلكتروني",
+      "banner_title": "لديك فكرة؟ أنا أسمعك!",
+      "banner_sub": "مشاريع جديدة، أفكار إبداعية أو مجرد تحية — صندوقي مفتوح.",
+      "stamp": "مستعد للحوار",
+      "copy": "نسخ إلى الحافظة"
+    },
+    "resume": {
+      "eyebrow": "سيرتي الذاتية",
+      "heading": "الأوراق الرسمية",
+      "subtitle": "ملفا PDF مرتبان وجاهزان متى شئت.",
+      "documents": "الملفات المتاحة",
+      "english": "السيرة بالإنجليزية",
+      "french": "السيرة بالفرنسية",
+      "role": "مهندس برمجيات",
+      "ready_to_share": "جاهز للمشاركة",
+      "open": "فتح PDF",
+      "download": "تحميل PDF",
+      "tip": "نصيحة: افتح الملف في تبويب جديد أو اضغط السهم لحفظه.",
+      "id_card": "بطاقة تعريف ياسين",
+      "stamp": "موثّق",
+      "id_footer": "ويب · موبايل · تجربة مستخدم جميلة"
+    },
+    "skins": {
+      "switch": "نمط المكتب",
+      "switched": "تم تغيير النمط",
+      "candy": "Candy",
+      "candy_note": "مشرق ومرح",
+      "field": "Field Deck (الأصلي)",
+      "field_note": "واجهة صناعية متينة",
+      "monolith": "Monolith",
+      "monolith_note": "تحريري سويسري / بروتاليستي",
+      "cockpit": "Night Cockpit",
+      "cockpit_note": "شاشة قيادة جوية",
+      "phosphor": "Phosphor 84",
+      "phosphor_note": "طرفية CRT كلاسيكية"
+    },
+    "settings": {
+      "eyebrow": "التخصيص",
+      "heading": "اجعله على مزاجك",
+      "subtitle": "اضبط المكتب حتى يشبهك.",
+      "appearance": "المظهر",
+      "skin": "نمط المكتب",
+      "skin_desc": "الواجهة والتطبيقات تتغير معاً — قارن مباشرة",
+      "theme": "أجواء المكتب",
+      "theme_desc": "وضع النهار أو وضع المساء",
+      "day": "ضوء النهار",
+      "night": "بومة ليلية",
+      "font": "الخط",
+      "font_desc": "اختر نمط النص",
+      "font_plex": "بليكس",
+      "font_lora": "لورا",
+      "font_dm_sans": "دي إم سانس",
+      "wallpaper": "خلفية سطح المكتب",
+      "wallpaper_desc": "اختر لوحة ألوان للمكتب",
+      "wallpaper_aurora": "Sunset Pop",
+      "wallpaper_ocean": "المحيط",
+      "wallpaper_dusk": "الغسق",
+      "wallpaper_sand": "الرمال",
+      "language": "اللغة",
+      "language_desc": "لغة الواجهة",
+      "motion_sound": "الحركة والصوت",
+      "reduced_motion": "تقليل الحركة",
+      "reduced_motion_desc": "تقليل حركة الواجهة",
+      "animations": "حركات الواجهة",
+      "animations_desc": "تفعيل حركات النوافذ وشريط التطبيقات",
+      "sound": "أصوات النظام",
+      "sound_desc": "معطلة افتراضياً",
+      "session": "الجلسة",
+      "reset": "إعادة ضبط الجلسة",
+      "reset_desc": "إظهار تسلسل بدء التشغيل مجدداً",
+      "reset_button": "إعادة الضبط"
+    }
+  },
   "footer": {
     "copyright": "© 2026 ياسين الكافي"
+  },
+  "selector": {
+    "header_label": "معرض أعمالي الشخصي",
+    "eyebrow": "طريقتان للاستكشاف",
+    "title_1": "أكثر من مجرد معرض أعمال.",
+    "title_2": "اختر تجربتك.",
+    "subtitle": "نفس الشخص. طريقتان مختلفتان لاكتشاف ما أقوم به.",
+    "experience_label": "التجربة / {{number}}",
+    "explore": "استكشف التجربة",
+    "footer_by": "صُمّم وطُوّر بواسطة ياسين الكافي",
+    "footer_rights": "© {{year}} · جميع الحقوق محفوظة",
+    "experiences": {
+      "legacy": {
+        "title": "الكلاسيكية",
+        "subtitle": "معرض الأعمال التقليدي",
+        "description": "تجربة نظيفة وعصرية تركز على أعمالي ومشاريعي ومهاراتي التقنية ومسيرتي المهنية.",
+        "features": {
+          "about": "عني",
+          "projects": "المشاريع",
+          "experience": "الخبرة"
+        }
+      },
+      "os": {
+        "title": "نظام تفاعلي",
+        "subtitle": "تجربة مستوحاة من سطح المكتب",
+        "description": "استكشف معرض أعمالي من خلال نظام تشغيل مخصص يضم نوافذ تفاعلية وتطبيقات وبيئة سطح مكتب.",
+        "features": {
+          "desktop": "سطح المكتب",
+          "applications": "التطبيقات",
+          "terminal": "الطرفية"
+        }
+      }
+    },
+    "preview": {
+      "browser": {
+        "kicker": "مهندس برمجيات",
+        "headline_1": "أبني تجارب",
+        "headline_2": "رقمية.",
+        "cta": "استكشف أعمالي",
+        "selected_work": "أعمال مختارة"
+      },
+      "desktop": {
+        "projects": "المشاريع",
+        "experience": "الخبرة",
+        "about": "عني",
+        "window_title": "مرحباً.exe",
+        "hello": "مرحباً، أنا",
+        "name": "ياسين الكافي",
+        "role": "مهندس برمجيات",
+        "available": "متاح لفرص عمل جديدة"
+      }
+    }
   }
 }

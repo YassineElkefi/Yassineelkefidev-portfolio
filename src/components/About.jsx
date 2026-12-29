@@ -30,7 +30,7 @@ const CountUp = ({ target, suffix = '' }) => {
 
 const stats = (t) => [
   { num: 7,  suffix: '+', label: t('about.stats.years') },
-  { num: 19, suffix: '+', label: t('about.stats.projects') },
+  { num: 20, suffix: '+', label: t('about.stats.projects') },
   { num: 4,  suffix: '',  label: t('about.stats.internships') },
 ]
 

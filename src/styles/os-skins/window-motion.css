@@ -1,0 +1,190 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   OS MOTION LAYER — loaded last so every skin gets the same clean motion:
+   window open / close / minimize-to-dock / restore / maximize / snap /
+   drag / resize, plus menus, notices, palette, boot and desktop chrome.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* ── Window geometry: smooth morph on maximize, unmaximize, snap, resize ─ */
+.os-window {
+  transition:
+    left 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    top 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 0.36s ease,
+    box-shadow 0.3s ease,
+    opacity 0.28s ease,
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: left, top, width, height, transform, opacity;
+}
+
+/* ── One-shot entrance (class lives only during mount) ─────────────────── */
+.os-window.is-entering { animation: window-enter 0.32s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+[data-os-skin="candy"] .os-window.is-entering { animation: candy-pop 0.28s cubic-bezier(0.34, 1.4, 0.64, 1) backwards; }
+@keyframes window-enter {
+  from { opacity: 0; transform: translateY(16px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ── Minimize to dock / restore from dock / close ─────────────────────────
+   --mini-x / --mini-y are measured from the window center to the dock center
+   in OSWindow.jsx, so the window actually travels into the dock. */
+.os-window.is-minimizing {
+  animation: window-mini 0.34s cubic-bezier(0.4, 0, 0.8, 1) forwards;
+  pointer-events: none;
+}
+.os-window.is-restoring {
+  animation: window-restore 0.36s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+.os-window.is-closing {
+  animation: window-bye 0.28s cubic-bezier(0.4, 0, 1, 1) forwards;
+  pointer-events: none;
+}
+@keyframes window-mini {
+  to {
+    opacity: 0;
+    transform: translate(var(--mini-x, 0px), var(--mini-y, 140px)) scale(0.42);
+  }
+}
+@keyframes window-restore {
+  from {
+    opacity: 0;
+    transform: translate(var(--mini-x, 0px), var(--mini-y, 140px)) scale(0.42);
+  }
+  to { opacity: 1; transform: none; }
+}
+@keyframes window-bye {
+  to { opacity: 0; transform: translateY(-10px) scale(0.94); }
+}
+[data-os-skin="candy"] .os-window.is-minimizing { animation: window-mini-candy 0.32s cubic-bezier(0.4, 0, 0.8, 1) forwards; }
+[data-os-skin="candy"] .os-window.is-closing { animation: window-bye-candy 0.28s ease forwards; }
+@keyframes window-mini-candy {
+  to { opacity: 0; transform: translate(var(--mini-x, 0px), var(--mini-y, 140px)) scale(0.42) rotate(-2deg); }
+}
+@keyframes window-bye-candy {
+  to { opacity: 0; transform: scale(0.9) rotate(-2deg); }
+}
+
+/* ── Maximize / snap accent cue (geometry itself morphs via transition) ── */
+.os-window.is-zooming { animation: window-zoom 0.42s ease; }
+.os-window.is-snapping { animation: window-snap 0.42s ease; }
+@keyframes window-zoom {
+  45% { box-shadow: 0 22px 60px rgba(0, 0, 0, 0.24); }
+}
+@keyframes window-snap {
+  45% { box-shadow: 0 0 0 3px var(--sh-accent, var(--candy-coral)), var(--sh-shadow, 6px 6px 0 var(--candy-shadow)); }
+}
+
+/* Direct manipulation must track the pointer with zero geometry lag */
+.os-window.is-dragging,
+.os-window.is-resizing {
+  transition: box-shadow 0.18s ease, transform 0.18s ease;
+}
+.os-window.is-dragging { transform: scale(1.01); }
+
+/* Smoothly reveal the snap controls instead of popping display on/off */
+.os-window .window-controls .window-snap {
+  display: grid;
+  width: 0;
+  margin-right: -5px;
+  padding: 0;
+  border-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  transform: scale(0.7);
+  pointer-events: none;
+  transition:
+    width 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    margin-right 0.22s ease,
+    opacity 0.18s ease,
+    transform 0.22s ease,
+    border-width 0.22s ease;
+}
+.os-window:hover .window-controls .window-snap,
+.os-window:focus-within .window-controls .window-snap {
+  width: 28px;
+  margin-right: 0;
+  border-width: 2px;
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+[data-os-skin]:not([data-os-skin="candy"]) .os-window:hover .window-controls .window-snap,
+[data-os-skin]:not([data-os-skin="candy"]) .os-window:focus-within .window-controls .window-snap {
+  width: 26px;
+  border-width: 1px;
+}
+
+/* ── Shell overlays: restore clean motion the pro skins had disabled ─────── */
+[data-os-skin]:not([data-os-skin="candy"]) .os-experience .skin-switcher__menu,
+[data-os-skin]:not([data-os-skin="candy"]) .os-experience .system-dropdown,
+[data-os-skin]:not([data-os-skin="candy"]) .os-experience .desktop-context,
+[data-os-skin]:not([data-os-skin="candy"]) .os-experience .command-palette,
+[data-os-skin]:not([data-os-skin="candy"]) .os-experience .boot-panel {
+  animation: ui-enter 0.24s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+[data-os-skin]:not([data-os-skin="candy"]) .os-experience .desktop-notice {
+  animation: ui-toast 0.28s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+@keyframes ui-enter {
+  from { opacity: 0; transform: translateY(-8px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ui-toast {
+  from { opacity: 0; transform: translateX(var(--toast-from, 18px)); }
+  to { opacity: 1; transform: none; }
+}
+[dir="rtl"] .os-experience { --toast-from: -18px; }
+.os-experience .command-backdrop { animation: ui-fade 0.2s ease backwards; }
+@keyframes ui-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* Subtle ambient drift on the pro wallpapers (replaces their static blobs) */
+[data-os-skin]:not([data-os-skin="candy"]) .candy-wallpaper-decor .blob {
+  animation: ambient-drift 22s ease-in-out infinite alternate;
+}
+[data-os-skin]:not([data-os-skin="candy"]) .candy-wallpaper-decor .blob:nth-child(2) {
+  animation-direction: alternate-reverse;
+  animation-duration: 26s;
+}
+@keyframes ambient-drift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(16px, 12px, 0); }
+}
+
+/* ── Desktop chrome polish shared by all five skins ─────────────────────── */
+.os-experience .desktop-shortcut,
+.os-experience .dock-app,
+.os-experience .system-icon-btn,
+.os-experience .skin-switcher__trigger,
+.os-experience .window-controls button {
+  transition:
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.18s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.os-experience .desktop-shortcut:active,
+.os-experience .dock-app:active,
+.os-experience .system-icon-btn:active,
+.os-experience .skin-switcher__trigger:active,
+.os-experience .window-controls button:active {
+  transform: scale(0.92) !important;
+}
+.os-experience .desktop-shortcut {
+  animation: shortcut-in 0.36s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+.os-experience .desktop-shortcut:nth-child(2) { animation-delay: 0.04s; }
+.os-experience .desktop-shortcut:nth-child(3) { animation-delay: 0.08s; }
+.os-experience .desktop-shortcut:nth-child(4) { animation-delay: 0.12s; }
+.os-experience .desktop-shortcut:nth-child(5) { animation-delay: 0.16s; }
+.os-experience .desktop-shortcut:nth-child(6) { animation-delay: 0.20s; }
+.os-experience .desktop-shortcut:nth-child(7) { animation-delay: 0.24s; }
+.os-experience .desktop-shortcut:nth-child(8) { animation-delay: 0.28s; }
+.os-experience .desktop-shortcut:nth-child(9) { animation-delay: 0.32s; }
+@keyframes shortcut-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+.os-experience .desktop-widget { animation: ui-fade 0.4s ease 0.14s backwards; }

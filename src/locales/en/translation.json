@@ -173,6 +173,10 @@
       "xampp-control-website": {
         "title": "XAMPP Control Panel Website",
         "description": "This project is a single-page marketing and download site for the desktop app. The landing page includes feature highlights, architecture-download section and system requirements"
+      },
+      "verve":{
+        "title": "Verve.",
+        "description": "Verve is a language-learning application built around one simple idea: learning a new language should be accessible, enjoyable, and genuinely useful."
       }
     }
   },
@@ -194,7 +198,286 @@
     "form_message_placeholder": "Tell me about your project...",
     "form_send": "Send Message"
   },
+  "os": {
+    "apps": {
+      "about": "About Me",
+      "projects": "Project Toybox",
+      "experience": "Career Quest",
+      "technology": "Tech Playground",
+      "terminal": "Play Terminal",
+      "contact": "Say Hello",
+      "resume": "My Resume",
+      "settings": "Customize"
+    },
+    "boot": {
+      "title": "YASSINE.OS",
+      "subtitle": "2.0 · Play Edition",
+      "step_1": "Powering up the desk",
+      "step_2": "Packing 20+ little projects",
+      "step_3": "Polishing the app icons",
+      "step_4": "Dialing in the good vibes",
+      "step_5": "Ready to play!",
+      "ready": "ALL SET · LET'S GO!",
+      "skip": "Skip intro"
+    },
+    "welcome": {
+      "badge": "HI, I'M YASSINE!",
+      "available": "Available for opportunities",
+      "eyebrow": "YASSINE.OS 2.0 / PLAY EDITION",
+      "title": "Welcome to my",
+      "title_accent": "playground.",
+      "role": "Software Engineer · Full-Stack Developer · Curious Builder",
+      "subtitle": "Take a lap around my desk, open a few apps, and make yourself at home.",
+      "enter": "Enter Desktop",
+      "explore": "Explore Projects",
+      "download": "Grab my CV",
+      "quick_launch": "Quick launch:"
+    },
+    "desktop": {
+      "system": "System",
+      "applications": "Applications",
+      "workspace": "Workspace",
+      "available": "Available",
+      "profile": "ABOUT ME",
+      "status": "STATUS",
+      "open_to_work": "OPEN TO WORK",
+      "search": "Search",
+      "notifications": "Notifications",
+      "no_notifications": "No new notifications — just good vibes!",
+      "open": "Open",
+      "opened_notice": "{{app}} is open!",
+      "logout": "Back to welcome",
+      "logout_confirm": "Return to the welcome screen",
+      "switch_experience": "Switch experience",
+      "greeting": "Hey, I'm Yassine!",
+      "role_short": "Software Engineer",
+      "currently": "Currently building playful things for the web.",
+      "say_hi": "Say hi"
+    },
+    "context": {
+      "open_palette": "Open command palette",
+      "open_app": "Open {{app}}"
+    },
+    "command": {
+      "palette": "Command palette",
+      "search": "Which app shall we open?",
+      "no_results": "No matching apps found",
+      "enter": "Application",
+      "navigate": "to navigate",
+      "open": "to open"
+    },
+    "about": {
+      "eyebrow": "HELLO / ABOUT ME",
+      "greeting": "Nice to meet you!",
+      "subtitle": "A little card with the basics — and the fun bits.",
+      "name": "Yassine Elkefi",
+      "quote": "I don't just write code. I enjoy understanding the systems behind it.",
+      "years": "Years coding",
+      "projects": "Projects built",
+      "internships": "Internships",
+      "curiosity": "Curiosity",
+      "stats_label": "Quick stats",
+      "fullstack": "Full-Stack",
+      "web_mobile": "Web & Mobile",
+      "engineering": "Engineering",
+      "architecture": "Architecture & APIs",
+      "problem_solver": "Problem Solver",
+      "technical_thinking": "Technical thinking",
+      "see_projects": "See my projects",
+      "say_hello": "Say hello",
+      "footer_note": "Made with curiosity, coffee, and a fondness for playful interfaces."
+    },
+    "projects": {
+      "eyebrow": "PROJECT TOYBOX",
+      "heading": "Things I've built",
+      "subtitle": "Pick a category, search a tech, or roll the dice for a surprise.",
+      "live_preview": "Live preview",
+      "screenshots": "Screenshots",
+      "source": "Source",
+      "open_browser": "Open in browser",
+      "loading": "Loading live preview...",
+      "screenshot_alt": "{{title}} screenshot {{number}}",
+      "all": "All",
+      "featured": "Featured",
+      "search": "Search projects or tech...",
+      "surprise": "Surprise me",
+      "no_results": "Nothing here yet — try another filter!"
+    },
+    "technology": {
+      "eyebrow": "TECH PLAYGROUND",
+      "heading": "My toolbox",
+      "subtitle": "Tap a tile to see how well I know it.",
+      "all": "All",
+      "search": "Find a tech...",
+      "no_results": "No matching tools in the box!",
+      "proficiency": "Proficiency",
+      "advanced": "Advanced",
+      "working": "Working knowledge",
+      "beginner": "Getting started",
+      "related": "In the same family",
+      "see_projects": "See what I build with it",
+      "description": "{{name}} is part of my core {{category}} toolkit, used across verified portfolio projects."
+    },
+    "experience": {
+      "eyebrow": "CAREER QUEST",
+      "heading": "The journey so far",
+      "subtitle": "Every chapter added a new tool to the belt.",
+      "chapters_title": "Level up, chapter by chapter",
+      "chapters_sub": "From first internship to full-stack development.",
+      "chapters": "chapters"
+    },
+    "terminal": {
+      "eyebrow": "PLAY TERMINAL",
+      "heading": "Poke around",
+      "subtitle": "Type a command or tap a shortcut below.",
+      "intro": "Type \"help\" to see what this little toy can do.",
+      "exit_hint": "Use the window's close button to leave.",
+      "help": "help · whoami · about · projects · stack · experience · contact · resume · coffee · dance · clear · exit",
+      "whoami": "Yassine Elkefi — Software Engineer / Full-Stack Developer",
+      "about": "I enjoy understanding the systems behind the code.",
+      "projects": "{{pro}} professional · {{personal}} personal projects",
+      "featured": "Portfolio · Verve · LexiQ · Expenza · XAMPP Control Panel",
+      "stack": "React · Next.js · TypeScript · NestJS · GraphQL · PostgreSQL · Flutter",
+      "experience": "{{count}} verified professional experiences",
+      "resume": "English and French CVs are waiting in My Resume.",
+      "coffee": "☕ Brewing ideas... best served with a side of clean code.",
+      "dance": "✦ \\(^_^)/ ✦  shipping good vibes!",
+      "unknown": "command not found: {{command}} (try \"help\")",
+      "quick": "Quick commands:"
+    },
+    "contact": {
+      "eyebrow": "SAY HELLO",
+      "heading": "Let's make something fun",
+      "status": "Status:",
+      "waiting": "Waiting for your message",
+      "location": "Location",
+      "phone": "Phone",
+      "email": "Email",
+      "banner_title": "Got an idea? I'm all ears!",
+      "banner_sub": "New projects, creative ideas, or just a friendly hello — my inbox is open.",
+      "stamp": "OPEN TO CHAT",
+      "copy": "Copy to clipboard"
+    },
+    "resume": {
+      "eyebrow": "MY RESUME",
+      "heading": "The paper trail",
+      "subtitle": "Two tidy PDFs, ready whenever you are.",
+      "documents": "AVAILABLE DOCUMENTS",
+      "english": "English CV",
+      "french": "French CV",
+      "role": "Software Engineer",
+      "ready_to_share": "Ready to share",
+      "open": "Open PDF",
+      "download": "Download PDF",
+      "tip": "Tip: open a PDF to view it in a new tab, or hit the arrow to save it.",
+      "id_card": "Yassine ID card",
+      "stamp": "VERIFIED",
+      "id_footer": "Web · Mobile · Good UX"
+    },
+    "skins": {
+      "switch": "Desktop skin",
+      "switched": "Skin changed",
+      "candy": "Candy",
+      "candy_note": "Bright & playful",
+      "field": "Field Deck (original)",
+      "field_note": "Rugged industrial console",
+      "monolith": "Monolith",
+      "monolith_note": "Swiss editorial / brutalist",
+      "cockpit": "Night Cockpit",
+      "cockpit_note": "Sleek aviation HUD",
+      "phosphor": "Phosphor 84",
+      "phosphor_note": "Retro CRT terminal"
+    },
+    "settings": {
+      "eyebrow": "CUSTOMIZE",
+      "heading": "Make it yours",
+      "subtitle": "Tweak the desk until it feels just right.",
+      "appearance": "Appearance",
+      "skin": "Desktop skin",
+      "skin_desc": "Shell and apps transform together — compare live",
+      "theme": "Desktop mood",
+      "theme_desc": "Bright daylight or after-hours mode",
+      "day": "Daylight",
+      "night": "Night owl",
+      "font": "Typeface",
+      "font_desc": "Choose a style for workspace text",
+      "font_plex": "Plex",
+      "font_lora": "Lora",
+      "font_dm_sans": "DM Sans",
+      "wallpaper": "Wallpaper",
+      "wallpaper_desc": "Pick a desktop color palette",
+      "wallpaper_aurora": "Sunset Pop",
+      "wallpaper_ocean": "Ocean",
+      "wallpaper_dusk": "Dusk",
+      "wallpaper_sand": "Sand",
+      "language": "Language",
+      "language_desc": "Interface language",
+      "motion_sound": "Motion & sound",
+      "reduced_motion": "Reduced motion",
+      "reduced_motion_desc": "Minimize interface motion",
+      "animations": "Interface animations",
+      "animations_desc": "Enable window and dock motion",
+      "sound": "System sound",
+      "sound_desc": "Disabled by default",
+      "session": "Session",
+      "reset": "Reset session",
+      "reset_desc": "Show the boot sequence again",
+      "reset_button": "Reset"
+    }
+  },
   "footer": {
     "copyright": "© 2026 Yassine ELKEFI"
+  },
+  "selector": {
+    "header_label": "PERSONAL PORTFOLIO",
+    "eyebrow": "TWO WAYS TO EXPLORE",
+    "title_1": "More than a portfolio.",
+    "title_2": "Choose your experience.",
+    "subtitle": "Same person. Two different ways to discover what I do.",
+    "experience_label": "EXPERIENCE / {{number}}",
+    "explore": "EXPLORE EXPERIENCE",
+    "footer_by": "DESIGNED & BUILT BY YASSINE ELKEFI",
+    "footer_rights": "© {{year}} · ALL RIGHTS RESERVED",
+    "experiences": {
+      "legacy": {
+        "title": "Classic",
+        "subtitle": "The traditional portfolio",
+        "description": "A clean, modern experience focused on my work, projects, technical skills, and professional journey.",
+        "features": {
+          "about": "About me",
+          "projects": "Projects",
+          "experience": "Experience"
+        }
+      },
+      "os": {
+        "title": "Interactive OS",
+        "subtitle": "A desktop-inspired experience",
+        "description": "Explore my portfolio through a custom operating system, featuring interactive windows, applications, and a desktop environment.",
+        "features": {
+          "desktop": "Desktop",
+          "applications": "Applications",
+          "terminal": "Terminal"
+        }
+      }
+    },
+    "preview": {
+      "browser": {
+        "kicker": "SOFTWARE ENGINEER",
+        "headline_1": "Building digital",
+        "headline_2": "experiences.",
+        "cta": "Explore my work",
+        "selected_work": "SELECTED WORK"
+      },
+      "desktop": {
+        "projects": "Projects",
+        "experience": "Experience",
+        "about": "About me",
+        "window_title": "Welcome.exe",
+        "hello": "HELLO, I'M",
+        "name": "Yassine Elkefi",
+        "role": "Software Engineer",
+        "available": "Available for opportunities"
+      }
+    }
   }
 }

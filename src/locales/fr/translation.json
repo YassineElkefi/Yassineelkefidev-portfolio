@@ -173,6 +173,10 @@
       "xampp-control-website": {
         "title": "Site du XAMPP Control Panel",
         "description": "Ce projet est un site vitrine monopage dédié à la présentation et au téléchargement de l'application de bureau. La page d'accueil présente les principales fonctionnalités, une section de téléchargement selon l'architecture et la configuration système requise."
+      },
+      "verve": {
+        "title": "Verve.",
+        "description": "Verve est une application d'apprentissage des langues basée sur une idée simple : apprendre une nouvelle langue devrait être accessible, agréable et réellement utile."
       }
     }
   },
@@ -194,7 +198,286 @@
     "form_message_placeholder": "Parlez-moi de votre projet...",
     "form_send": "Envoyer le message"
   },
+  "os": {
+    "apps": {
+      "about": "À propos",
+      "projects": "Boîte à projets",
+      "experience": "Quête pro",
+      "technology": "Terrain de jeux tech",
+      "terminal": "Terminal ludique",
+      "contact": "Dis bonjour",
+      "resume": "Mon CV",
+      "settings": "Personnaliser"
+    },
+    "boot": {
+      "title": "YASSINE.OS",
+      "subtitle": "2.0 · Édition Play",
+      "step_1": "On démarre le bureau",
+      "step_2": "On range 20+ petits projets",
+      "step_3": "On polit les icônes",
+      "step_4": "On règle la bonne ambiance",
+      "step_5": "Prêt à jouer !",
+      "ready": "TOUT EST PRÊT · C'EST PARTI !",
+      "skip": "Passer l'intro"
+    },
+    "welcome": {
+      "badge": "SALUT, MOI C'EST YASSINE !",
+      "available": "Disponible pour de nouvelles opportunités",
+      "eyebrow": "YASSINE.OS 2.0 / ÉDITION PLAY",
+      "title": "Bienvenue dans mon",
+      "title_accent": "terrain de jeu.",
+      "role": "Ingénieur logiciel · Développeur Full-Stack · Curieux de tout",
+      "subtitle": "Fais un tour sur mon bureau, ouvre quelques apps et mets-toi à l'aise.",
+      "enter": "Entrer sur le bureau",
+      "explore": "Voir les projets",
+      "download": "Prendre mon CV",
+      "quick_launch": "Lancement rapide :"
+    },
+    "desktop": {
+      "system": "Système",
+      "applications": "Applications",
+      "workspace": "Espace de travail",
+      "available": "Disponible",
+      "profile": "À PROPOS DE MOI",
+      "status": "STATUT",
+      "open_to_work": "OUVERT AUX OPPORTUNITÉS",
+      "search": "Rechercher",
+      "notifications": "Notifications",
+      "no_notifications": "Aucune notification — juste de la bonne humeur !",
+      "open": "Ouvrir",
+      "opened_notice": "{{app}} est ouvert !",
+      "logout": "Retour à l'accueil",
+      "logout_confirm": "Retourner à l'écran d'accueil",
+      "switch_experience": "Changer d'expérience",
+      "greeting": "Hey, moi c'est Yassine !",
+      "role_short": "Ingénieur logiciel",
+      "currently": "En train de bricoler des choses ludiques pour le web.",
+      "say_hi": "Dire bonjour"
+    },
+    "context": {
+      "open_palette": "Ouvrir la palette de commandes",
+      "open_app": "Ouvrir {{app}}"
+    },
+    "command": {
+      "palette": "Palette de commandes",
+      "search": "Quelle app on ouvre ?",
+      "no_results": "Aucune app correspondante",
+      "enter": "Application",
+      "navigate": "pour naviguer",
+      "open": "pour ouvrir"
+    },
+    "about": {
+      "eyebrow": "BONJOUR / À PROPOS",
+      "greeting": "Ravi de te rencontrer !",
+      "subtitle": "Une petite carte avec l'essentiel — et les détails sympas.",
+      "name": "Yassine Elkefi",
+      "quote": "Je ne fais pas que coder. J'aime comprendre les systèmes qui se cachent derrière.",
+      "years": "Années de code",
+      "projects": "Projets créés",
+      "internships": "Stages",
+      "curiosity": "Curiosité",
+      "stats_label": "En bref",
+      "fullstack": "Full-Stack",
+      "web_mobile": "Web et mobile",
+      "engineering": "Ingénierie",
+      "architecture": "Architecture et API",
+      "problem_solver": "Résolution de problèmes",
+      "technical_thinking": "Esprit technique",
+      "see_projects": "Voir mes projets",
+      "say_hello": "Dire bonjour",
+      "footer_note": "Fait avec curiosité, café et une vraie passion pour les interfaces ludiques."
+    },
+    "projects": {
+      "eyebrow": "BOÎTE À PROJETS",
+      "heading": "Ce que j'ai construit",
+      "subtitle": "Choisis une catégorie, cherche une techno ou lance le dé pour une surprise.",
+      "live_preview": "Aperçu en direct",
+      "screenshots": "Captures d'écran",
+      "source": "Code source",
+      "open_browser": "Ouvrir dans le navigateur",
+      "loading": "Chargement de l'aperçu...",
+      "screenshot_alt": "Capture d'écran {{number}} de {{title}}",
+      "all": "Tous",
+      "featured": "À la une",
+      "search": "Rechercher un projet ou une techno...",
+      "surprise": "Surprends-moi",
+      "no_results": "Rien ici pour le moment — essaie un autre filtre !"
+    },
+    "technology": {
+      "eyebrow": "TERRAIN DE JEUX TECH",
+      "heading": "Ma boîte à outils",
+      "subtitle": "Touche une tuile pour voir mon niveau.",
+      "all": "Tout",
+      "search": "Trouver une techno...",
+      "no_results": "Aucun outil correspondant dans la boîte !",
+      "proficiency": "Maîtrise",
+      "advanced": "Avancé",
+      "working": "Bonnes bases",
+      "beginner": "En découverte",
+      "related": "Dans la même famille",
+      "see_projects": "Voir ce que je construis avec",
+      "description": "{{name}} fait partie de ma boîte à outils {{category}}, utilisée dans mes projets vérifiés."
+    },
+    "experience": {
+      "eyebrow": "QUÊTE PROFESSIONNELLE",
+      "heading": "Le parcours jusqu'ici",
+      "subtitle": "Chaque chapitre a ajouté un outil à ma ceinture.",
+      "chapters_title": "Monter d'un niveau, chapitre après chapitre",
+      "chapters_sub": "Du premier stage au développement full-stack.",
+      "chapters": "chapitres"
+    },
+    "terminal": {
+      "eyebrow": "TERMINAL LUDIQUE",
+      "heading": "Fouille un peu",
+      "subtitle": "Écris une commande ou clique sur un raccourci.",
+      "intro": "Tape \"help\" pour découvrir ce petit jouet.",
+      "exit_hint": "Utilise le bouton de fermeture de la fenêtre pour sortir.",
+      "help": "help · whoami · about · projects · stack · experience · contact · resume · coffee · dance · clear · exit",
+      "whoami": "Yassine Elkefi — Ingénieur logiciel / Développeur Full-Stack",
+      "about": "J'aime comprendre les systèmes derrière le code.",
+      "projects": "{{pro}} professionnels · {{personal}} personnels",
+      "featured": "Portfolio · Verve · LexiQ · Expenza · XAMPP Control Panel",
+      "stack": "React · Next.js · TypeScript · NestJS · GraphQL · PostgreSQL · Flutter",
+      "experience": "{{count}} expériences professionnelles vérifiées",
+      "resume": "Les CV anglais et français t'attendent dans Mon CV.",
+      "coffee": "☕ Préparation d'idées... à servir avec du code propre.",
+      "dance": "✦ \\(^_^)/ ✦  bonne humeur en livraison !",
+      "unknown": "commande introuvable : {{command}} (essaie \"help\")",
+      "quick": "Commandes rapides :"
+    },
+    "contact": {
+      "eyebrow": "DIS BONJOUR",
+      "heading": "Créons quelque chose de fun",
+      "status": "Statut :",
+      "waiting": "En attente de ton message",
+      "location": "Localisation",
+      "phone": "Téléphone",
+      "email": "E-mail",
+      "banner_title": "Une idée ? Je suis tout ouïe !",
+      "banner_sub": "Nouveaux projets, idées créatives ou simple bonjour — ma boîte est ouverte.",
+      "stamp": "OUVERT AU DIALOGUE",
+      "copy": "Copier dans le presse-papiers"
+    },
+    "resume": {
+      "eyebrow": "MON CV",
+      "heading": "Les papiers",
+      "subtitle": "Deux PDF bien rangés, prêts quand tu veux.",
+      "documents": "DOCUMENTS DISPONIBLES",
+      "english": "CV en anglais",
+      "french": "CV en français",
+      "role": "Ingénieur logiciel",
+      "ready_to_share": "Prêt à partager",
+      "open": "Ouvrir le PDF",
+      "download": "Télécharger le PDF",
+      "tip": "Astuce : ouvre un PDF dans un nouvel onglet, ou clique sur la flèche pour l'enregistrer.",
+      "id_card": "Carte d'identité Yassine",
+      "stamp": "VÉRIFIÉ",
+      "id_footer": "Web · Mobile · Bonne UX"
+    },
+    "skins": {
+      "switch": "Style du bureau",
+      "switched": "Style changé",
+      "candy": "Candy",
+      "candy_note": "Clair et ludique",
+      "field": "Field Deck (original)",
+      "field_note": "Console industrielle",
+      "monolith": "Monolith",
+      "monolith_note": "Éditorial suisse / brutaliste",
+      "cockpit": "Night Cockpit",
+      "cockpit_note": "HUD aéronautique",
+      "phosphor": "Phosphor 84",
+      "phosphor_note": "Terminal CRT rétro"
+    },
+    "settings": {
+      "eyebrow": "PERSONNALISER",
+      "heading": "À ton image",
+      "subtitle": "Ajuste le bureau jusqu'à ce qu'il te ressemble.",
+      "appearance": "Apparence",
+      "skin": "Style du bureau",
+      "skin_desc": "Interface et apps se transforment ensemble — comparaison en direct",
+      "theme": "Ambiance du bureau",
+      "theme_desc": "Mode jour ou mode nocturne",
+      "day": "Lumière du jour",
+      "night": "Oiseau de nuit",
+      "font": "Police",
+      "font_desc": "Choisis le style du texte",
+      "font_plex": "Plex",
+      "font_lora": "Lora",
+      "font_dm_sans": "DM Sans",
+      "wallpaper": "Fond d'écran",
+      "wallpaper_desc": "Choisis une palette pour le bureau",
+      "wallpaper_aurora": "Sunset Pop",
+      "wallpaper_ocean": "Océan",
+      "wallpaper_dusk": "Crépuscule",
+      "wallpaper_sand": "Sable",
+      "language": "Langue",
+      "language_desc": "Langue de l'interface",
+      "motion_sound": "Mouvement & son",
+      "reduced_motion": "Mouvement réduit",
+      "reduced_motion_desc": "Réduire les animations de l'interface",
+      "animations": "Animations de l'interface",
+      "animations_desc": "Activer les animations des fenêtres et du dock",
+      "sound": "Son système",
+      "sound_desc": "Désactivé par défaut",
+      "session": "Session",
+      "reset": "Réinitialiser la session",
+      "reset_desc": "Afficher à nouveau le démarrage",
+      "reset_button": "Réinitialiser"
+    }
+  },
   "footer": {
     "copyright": "© 2026 Yassine ELKEFI"
+  },
+  "selector": {
+    "header_label": "PORTFOLIO PERSONNEL",
+    "eyebrow": "DEUX FAÇONS D'EXPLORER",
+    "title_1": "Bien plus qu'un portfolio.",
+    "title_2": "Choisissez votre expérience.",
+    "subtitle": "La même personne. Deux façons différentes de découvrir mon travail.",
+    "experience_label": "EXPÉRIENCE / {{number}}",
+    "explore": "DÉCOUVRIR L'EXPÉRIENCE",
+    "footer_by": "CONÇU ET DÉVELOPPÉ PAR YASSINE ELKEFI",
+    "footer_rights": "© {{year}} · TOUS DROITS RÉSERVÉS",
+    "experiences": {
+      "legacy": {
+        "title": "Classique",
+        "subtitle": "Le portfolio traditionnel",
+        "description": "Une expérience claire et moderne, centrée sur mes réalisations, mes projets, mes compétences techniques et mon parcours professionnel.",
+        "features": {
+          "about": "À propos",
+          "projects": "Projets",
+          "experience": "Expérience"
+        }
+      },
+      "os": {
+        "title": "OS Interactif",
+        "subtitle": "Une expérience inspirée d'un bureau",
+        "description": "Explorez mon portfolio à travers un système d'exploitation sur mesure, avec des fenêtres interactives, des applications et un environnement de bureau.",
+        "features": {
+          "desktop": "Bureau",
+          "applications": "Applications",
+          "terminal": "Terminal"
+        }
+      }
+    },
+    "preview": {
+      "browser": {
+        "kicker": "INGÉNIEUR LOGICIEL",
+        "headline_1": "Créer des",
+        "headline_2": "expériences digitales.",
+        "cta": "Découvrir mon travail",
+        "selected_work": "PROJETS SÉLECTIONNÉS"
+      },
+      "desktop": {
+        "projects": "Projets",
+        "experience": "Expérience",
+        "about": "À propos",
+        "window_title": "Bienvenue.exe",
+        "hello": "BONJOUR, JE SUIS",
+        "name": "Yassine Elkefi",
+        "role": "Ingénieur logiciel",
+        "available": "Disponible pour de nouvelles opportunités"
+      }
+    }
   }
 }
