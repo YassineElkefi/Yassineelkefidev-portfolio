@@ -173,6 +173,10 @@
       "xampp-control-website": {
         "title": "XAMPP Control Panel Website",
         "description": "This project is a single-page marketing and download site for the desktop app. The landing page includes feature highlights, architecture-download section and system requirements"
+      },
+      "verve":{
+        "title": "Verve.",
+        "description": "Verve is a language-learning application built around one simple idea: learning a new language should be accessible, enjoyable, and genuinely useful."
       }
     }
   },
@@ -209,7 +213,7 @@
       "title": "YASSINE.OS",
       "subtitle": "2.0 · Play Edition",
       "step_1": "Powering up the desk",
-      "step_2": "Packing 19+ little projects",
+      "step_2": "Packing 20+ little projects",
       "step_3": "Polishing the app icons",
       "step_4": "Dialing in the good vibes",
       "step_5": "Ready to play!",
@@ -332,7 +336,7 @@
       "whoami": "Yassine Elkefi — Software Engineer / Full-Stack Developer",
       "about": "I enjoy understanding the systems behind the code.",
       "projects": "{{pro}} professional · {{personal}} personal projects",
-      "featured": "Portfolio · LexiQ · Expenza · XAMPP Control Panel",
+      "featured": "Portfolio · Verve · LexiQ · Expenza · XAMPP Control Panel",
       "stack": "React · Next.js · TypeScript · NestJS · GraphQL · PostgreSQL · Flutter",
       "experience": "{{count}} verified professional experiences",
       "resume": "English and French CVs are waiting in My Resume.",

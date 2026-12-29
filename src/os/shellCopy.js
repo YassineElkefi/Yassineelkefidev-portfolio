@@ -18,7 +18,7 @@ const PRO_COPY = {
     boot: {
       subtitle: '2.0 · SYSTEM BUILD',
       step_1: 'Initializing workspace',
-      step_2: 'Indexing 19+ projects',
+      step_2: 'Indexing 20+ projects',
       step_3: 'Mounting applications',
       step_4: 'Calibrating interface',
       step_5: 'System ready',
@@ -68,7 +68,7 @@ const PRO_COPY = {
     boot: {
       subtitle: '2.0 · BUILD SYSTÈME',
       step_1: 'Initialisation de l’espace',
-      step_2: 'Indexation de 19+ projets',
+      step_2: 'Indexation de 20+ projets',
       step_3: 'Montage des applications',
       step_4: 'Calibration de l’interface',
       step_5: 'Système prêt',
@@ -118,7 +118,7 @@ const PRO_COPY = {
     boot: {
       subtitle: '2.0 · إصدار النظام',
       step_1: 'تهيئة مساحة العمل',
-      step_2: 'فهرسة أكثر من 19 مشروعاً',
+      step_2: 'فهرسة أكثر من 20 مشروعاً',
       step_3: 'تحميل التطبيقات',
       step_4: 'معايرة الواجهة',
       step_5: 'النظام جاهز',

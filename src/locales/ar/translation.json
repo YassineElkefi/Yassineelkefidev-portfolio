@@ -173,6 +173,10 @@
       "xampp-control-website": {
         "title": "موقع XAMPP Control Panel",
         "description": "هذا المشروع عبارة عن موقع تعريفي من صفحة واحدة مخصص للترويج لتطبيق سطح المكتب وتوفير إمكانية تحميله. تتضمن الصفحة الرئيسية أبرز الميزات، وقسمًا لتحميل النسخة المناسبة حسب بنية المعالج، ومتطلبات النظام."
+      },
+      "verve": {
+        "title": "Verve.",
+        "description": "Verve هو تطبيق لتعلم اللغات مبني على فكرة بسيطة: يجب أن يكون تعلم لغة جديدة متاحًا وممتعًا وفعّالًا حقًا."
       }
     }
   },
@@ -332,7 +336,7 @@
       "whoami": "ياسين الكافي — مهندس برمجيات / مطور Full-Stack",
       "about": "أحب فهم الأنظمة الكامنة وراء الشيفرة.",
       "projects": "{{pro}} مهنية · {{personal}} شخصية",
-      "featured": "Portfolio · LexiQ · Expenza · XAMPP Control Panel",
+      "featured": "Portfolio · Verve · LexiQ · Expenza · XAMPP Control Panel",
       "stack": "React · Next.js · TypeScript · NestJS · GraphQL · PostgreSQL · Flutter",
       "experience": "{{count}} خبرات مهنية موثّقة",
       "resume": "السيرتان الإنجليزية والفرنسية بانتظارك في «سيرتي الذاتية».",

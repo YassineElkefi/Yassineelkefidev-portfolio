@@ -6,9 +6,9 @@ import { getAppDefinition } from '../appDefinitions'
 import AppHeader from './AppHeader'
 
 const STATS = [
-  { value: '5+', labelKey: 'os.about.years', color: '#FFC93C' },
-  { value: '19+', labelKey: 'os.about.projects', color: '#4F7CFF' },
-  { value: '5', labelKey: 'os.about.internships', color: '#FF6FA8' },
+  { value: '7+', labelKey: 'os.about.years', color: '#FFC93C' },
+  { value: '20+', labelKey: 'os.about.projects', color: '#4F7CFF' },
+  { value: '4', labelKey: 'os.about.internships', color: '#FF6FA8' },
   { value: '∞', labelKey: 'os.about.curiosity', color: '#25C9A0' },
 ]
 

@@ -173,6 +173,10 @@
       "xampp-control-website": {
         "title": "Site du XAMPP Control Panel",
         "description": "Ce projet est un site vitrine monopage dédié à la présentation et au téléchargement de l'application de bureau. La page d'accueil présente les principales fonctionnalités, une section de téléchargement selon l'architecture et la configuration système requise."
+      },
+      "verve": {
+        "title": "Verve.",
+        "description": "Verve est une application d'apprentissage des langues basée sur une idée simple : apprendre une nouvelle langue devrait être accessible, agréable et réellement utile."
       }
     }
   },
@@ -209,7 +213,7 @@
       "title": "YASSINE.OS",
       "subtitle": "2.0 · Édition Play",
       "step_1": "On démarre le bureau",
-      "step_2": "On range 19+ petits projets",
+      "step_2": "On range 20+ petits projets",
       "step_3": "On polit les icônes",
       "step_4": "On règle la bonne ambiance",
       "step_5": "Prêt à jouer !",
@@ -332,7 +336,7 @@
       "whoami": "Yassine Elkefi — Ingénieur logiciel / Développeur Full-Stack",
       "about": "J'aime comprendre les systèmes derrière le code.",
       "projects": "{{pro}} professionnels · {{personal}} personnels",
-      "featured": "Portfolio · LexiQ · Expenza · XAMPP Control Panel",
+      "featured": "Portfolio · Verve · LexiQ · Expenza · XAMPP Control Panel",
       "stack": "React · Next.js · TypeScript · NestJS · GraphQL · PostgreSQL · Flutter",
       "experience": "{{count}} expériences professionnelles vérifiées",
       "resume": "Les CV anglais et français t'attendent dans Mon CV.",
